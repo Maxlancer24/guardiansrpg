@@ -63,11 +63,10 @@
   function renderPlan() {
     const spent = entries.reduce((s, e) => s + e.count * e.cost, 0);
     const left = budget === null ? null : budget - spent;
-    const hasExternal = entries.some(e => e.kind === 'EXTERNAL' && e.count);
     const cart = $('selection');
     cart.replaceChildren();
     for (const e of entries) {
-      const available = left !== null && e.cost <= left && !(e.kind === 'UNLOCKS' && e.count) && !(e.kind === 'EXTERNAL' && hasExternal);
+      const available = left !== null && e.cost <= left && !(e.kind === 'UNLOCKS' && e.count);
       e.add.disabled = !available;
       e.add.hidden = false;
       e.row.hidden = ($('category').value !== 'all' && $('category').value !== e.kind) || ($('affordable').checked && !available);

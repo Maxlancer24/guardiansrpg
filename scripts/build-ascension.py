@@ -20,7 +20,7 @@ def constants(file, names):
     return result
 
 
-shop = constants("ascension.py", ["BASIC", "PASSIVE", "ACTIVE", "UNLOCKS", "EXTERNAL", "MEDALS"])
+shop = constants("ascension.py", ["BASIC", "PASSIVE", "ACTIVE", "UNLOCKS", "MEDALS"])
 curve = constants("database.py", ["GLOBAL_XP_BASE_MULT", "GLOBAL_XP_BASE_EXP", "GLOBAL_XP_SCALE_START_LEVEL", "GLOBAL_XP_SCALE_EXP"])
 basics = constants("ascension_discord.py", ["BASIC_DETAILS"])["BASIC_DETAILS"]
 
@@ -45,23 +45,15 @@ copy = {
  "impulso": ("Surge", "Impulso", "Attack. Add {} damage to your or an ally’s next direct hit. A self-buff starts next round.", "Ataque. Añades {} de daño al siguiente golpe directo tuyo o de un aliado. Si te eliges, el bono empieza la ronda siguiente."),
  "intercepcion": ("Interception", "Intercepción", "Parry. Cover up to {} damage from the next direct hit against another ally.", "Parry. Cubres hasta {} de daño del próximo golpe directo contra otro aliado."),
  "liora": ("Liora", "Liora", "Permanently unlock Liora for both build collections.", "Desbloquea a Liora de forma permanente para tus builds globales y de temporada."),
- "marco_astral": ("Astral frame", "Marco astral", "A cosmetic frame for your profile.", "Marco cosmético de perfil."),
- "entrada_astral": ("Astral entrance", "Entrada astral", "A cosmetic entrance effect.", "Efecto visual de entrada."),
- "mascota_astral": ("Astral pet appearance", "Apariencia astral de mascota", "A cosmetic pet appearance.", "Apariencia cosmética para tu mascota."),
- "slot_global": ("Extra global slot", "Slot global adicional", "Save one more global build.", "Guarda una build global más."),
- "slot_season": ("Extra season slot", "Slot de temporada adicional", "Save one more seasonal build.", "Guarda una build de temporada más."),
- "cfb_pack_20": ("20 CFB", "20 CFB", "A pack of 20 CFB in Chainers.", "Pack de 20 CFB en Chainers."),
- "legendary_fertilizers_5": ("5 Legendary Fertilizers", "5 Legendary Fertilizers", "Five fertilizers for your Chainers farm.", "Cinco fertilizantes para tu granja en Chainers."),
- "common_plot": ("Common Plot", "Common Plot", "One Common Plot in Chainers.", "Una parcela Common Plot en Chainers."),
- "cfb_pack_50": ("50 CFB", "50 CFB", "A pack of 50 CFB in Chainers.", "Pack de 50 CFB en Chainers."),
- "cfb_pack_100": ("100 CFB", "100 CFB", "A pack of 100 CFB in Chainers.", "Pack de 100 CFB en Chainers."),
+ "marco_astral": ("Astral profile frame", "Marco astral de perfil", "Adds a violet border to your portal profile header. On Discord, your profile gets a violet accent and ✦ around its title.", "Añade un borde violeta a la cabecera de tu perfil en el portal. En Discord, tu ficha lleva un acento violeta y el título entre estrellas ✦."),
+ "entrada_astral": ("Astral entrance", "Entrada astral", "The opening message in supported Discord battles shows your name as ✦ Name ✦.", "Al comenzar un combate compatible de Discord, el mensaje de apertura muestra tu nombre como ✦ Nombre ✦."),
+ "mascota_astral": ("Astral companion label", "Distintivo astral de mascota", "Your featured pet in the portal gets ✦ around its name and an Astral label beside its variant. It keeps its usual artwork.", "Tu compañero destacado en el portal lleva ✦ alrededor del nombre y la etiqueta «Astral» junto a su variante. Conserva su ilustración habitual."),
 }
 groups = {
  "BASIC": ("Basic upgrades", "Mejoras básicas", "Each rank adds the listed bonus at the same price.", "Cada rango suma el bono indicado y cuesta lo mismo."),
  "PASSIVE": ("Passive skills", "Habilidades pasivas", "All purchased passives work together. Each triggers once per fight when its condition is met.", "Todas las pasivas compradas funcionan juntas. Cada una se activa una vez por combate al cumplirse su condición."),
  "ACTIVE": ("Active skills", "Habilidades activas", "Find every purchased skill beside your weapon skill in supported battles. Each takes your turn and has its own use per fight.", "Las habilidades compradas aparecen junto a la del arma en los combates compatibles. Cada una ocupa tu turno y tiene un uso propio por combate."),
  "UNLOCKS": ("Account unlocks", "Desbloqueos de cuenta", "One-time purchases shared across seasons.", "Compras únicas que conservas entre temporadas."),
- "EXTERNAL": ("Chainers rewards", "Premios de Chainers", "One reservation per account per season, subject to stock. Staff fulfill reservations manually.", "Puedes reservar un premio por cuenta y por temporada, sujeto al stock. El equipo entrega las reservas de forma manual."),
 }
 
 

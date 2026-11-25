@@ -18,7 +18,8 @@ const {createServer} = require('./preview.cjs');
       await page.goto(base + path + 'ascension/');
       const el = id => page.locator('#' + id);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert.equal(await page.locator('[data-item]').count(), 29);
+      assert.equal(await page.locator('[data-item]').count(), 22);
+      assert.equal(await page.locator('[data-group="EXTERNAL"],[data-item="slot_global"],[data-item="slot_season"]').count(), 0);
       assert.equal(await page.locator('[data-item="liora"]').getAttribute('data-price'), '120');
       assert.equal(await page.locator('figure img').evaluate(im => im.complete && im.naturalWidth > 0), true);
       // Level thresholds and point ranges from the bot's XP curve, including its level-25 scaling change.
@@ -44,10 +45,6 @@ const {createServer} = require('./preview.cjs');
       assert.equal(await page.locator('[data-item="liora"] button').isDisabled(), true);
       assert.match(await el('balance').innerText(), /120.*\b0\b/);
       await page.locator('[data-remove="liora"]').click();
-      await el('category').selectOption('EXTERNAL');
-      await page.locator('[data-item="cfb_pack_20"] button').click();
-      assert.equal(await page.locator('[data-item="common_plot"] button').isDisabled(), true);
-      await page.locator('[data-remove="cfb_pack_20"]').click();
       await el('category').selectOption('BASIC');
       await page.locator('[data-item="vitalidad"] button').dblclick();
       assert.match(await el('selection').innerText(), /× 2/);
@@ -68,7 +65,7 @@ const {createServer} = require('./preview.cjs');
       assert.equal(await page.locator('h1').innerText(), lang==='es'?'Ascensión':'Ascension');
     }
     assert.deepEqual(errors, []);
-    console.log('PASS: bilingual guide, navigation, XP boundaries, historical medals, purchases, stock limit and mobile widths.');
+    console.log('PASS: bilingual guide, navigation, XP boundaries, historical medals, current shop and mobile widths.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
