@@ -466,6 +466,15 @@ button:not(:disabled):hover {
   overflow:auto;
 }
 
+#selection li > div {
+  display:grid;
+  gap:.2rem;
+}
+
+#selection small {
+  color:var(--muted);
+}
+
 code {
   font-family:var(--mono);
   color:#e8c98e;

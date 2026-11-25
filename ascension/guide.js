@@ -72,14 +72,28 @@
       e.row.hidden = ($('category').value !== 'all' && $('category').value !== e.kind) || ($('affordable').checked && !available);
       if (!e.count) continue;
       const item = document.createElement('li');
-      const title = document.createElement('span');
-      title.textContent = e.name + (e.count > 1 ? ' × ' + e.count : '') + ' · ' + num(e.count * e.cost) + ' pts';
+      const details = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = e.name;
+      details.append(title);
+      const {effect, base, step} = e.row.dataset;
+      const cost = num(e.count * e.cost) + ' pts';
+      const meta = document.createElement('small');
+      meta.textContent = cost;
+      if (effect) {
+        const total = Number(base) + (e.count - 1) * Number(step);
+        const benefit = document.createElement('span');
+        benefit.textContent = effect.replace('{}', num(total));
+        details.append(benefit);
+        meta.textContent = t('Rank ', 'Rango ') + num(e.count) + ' · ' + cost;
+      }
+      details.append(meta);
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = '−';
       remove.dataset.remove = e.id;
       remove.setAttribute('aria-label', t('Remove one ', 'Quitar uno de ') + e.name);
-      item.append(title, remove);
+      item.append(details, remove);
       cart.append(item);
     }
     const shelves = [...document.querySelectorAll('[data-group]')];

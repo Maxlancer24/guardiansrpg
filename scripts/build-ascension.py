@@ -70,11 +70,20 @@ def render(es):
         for key, spec in shop[group].items():
             name_en, name_es, desc_en, desc_es = copy[key]
             name = escape(t(name_en, name_es))
-            price, base, step = spec if isinstance(spec, tuple) else (spec, basics[key][0] if group == "BASIC" else 0, 0)
-            desc = escape(t(desc_en, desc_es).format(base))
-            growth = t(f" +{step} each additional rank.", f" +{step} por rango adicional.") if step else ""
-            suffix = t(" per rank"," por rango") if group in ("BASIC","PASSIVE","ACTIVE") else ""
-            rows.append(f'<li data-item="{key}" data-price="{price}" data-kind="{group}"><div><h4>{name}</h4><p>{desc}{growth}</p></div><div class="purchase"><span>{price} pts{suffix}</span><button hidden type="button" data-add aria-label="{t("Add","Añadir")} {name}">+</button></div></li>')
+            effect_text = t(desc_en, desc_es)
+            price = spec
+            desc = escape(effect_text)
+            rank_data = growth = suffix = ""
+            if group != "UNLOCKS":
+                if group == "BASIC":
+                    base = step = basics[key][0]
+                else:
+                    price, base, step = spec
+                    growth = t(f" +{step} each additional rank.", f" +{step} por rango adicional.")
+                desc = escape(effect_text.format(base))
+                rank_data = f' data-base="{base}" data-step="{step}" data-effect="{escape(effect_text)}"'
+                suffix = t(" per rank"," por rango")
+            rows.append(f'<li data-item="{key}" data-price="{price}" data-kind="{group}"{rank_data}><div><h4>{name}</h4><p>{desc}{growth}</p></div><div class="purchase"><span>{price} pts{suffix}</span><button hidden type="button" data-add aria-label="{t("Add","Añadir")} {name}">+</button></div></li>')
         cats.append(f'<section class="shelf" data-group="{group}"><h3>{t(en, spanish)}</h3><p>{t(intro, introduccion)}</p><ul>{"".join(rows)}</ul></section>')
     modes = [
         (t("Global","Global"), t("Story, Boss Raids, War Campaigns and clan sabotage use your global build. Personal XP earned here counts toward Ascension.", "Historia, Boss Raids, campañas de guerra y sabotajes de clan usan tu build global. La XP personal que ganas aquí cuenta para Ascensión.")),

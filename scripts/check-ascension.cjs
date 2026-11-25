@@ -43,11 +43,26 @@ const {createServer} = require('./preview.cjs');
       assert.equal(await el('payout').innerText(), '120');
       await page.locator('[data-item="liora"] button').click();
       assert.equal(await page.locator('[data-item="liora"] button').isDisabled(), true);
+      assert.equal(await el('selection').locator('small').innerText(), '120 pts');
       assert.match(await el('balance').innerText(), /120.*\b0\b/);
       await page.locator('[data-remove="liora"]').click();
-      await el('category').selectOption('BASIC');
-      await page.locator('[data-item="vitalidad"] button').dblclick();
-      assert.match(await el('selection').innerText(), /× 2/);
+      await el('personal').fill('9000000');
+      const planItem = id => page.locator('#selection li').filter({has:page.locator('[data-remove="' + id + '"]')});
+      const rank = lang === 'es' ? 'Rango ' : 'Rank ';
+      for (const [category, id, count, cost, effect] of [
+        ['BASIC', 'vitalidad', 5, 40, lang === 'es' ? /\+25 HP máximos/ : /\+25 maximum HP/],
+        ['BASIC', 'potencia', 2, 40, /\+2\s?%/],
+        ['PASSIVE', 'segundo_aire', 3, 84, /36 HP.*25\s?%/],
+        ['ACTIVE', 'auxilio', 3, 90, lang === 'es' ? /80 HP a otro aliado/ : /another living, wounded ally for 80 HP/],
+      ]) {
+        await el('category').selectOption(category);
+        for (let i = 0; i < count; i++) await page.locator('[data-item="' + id + '"] button').click();
+        assert.match(await planItem(id).locator('span').innerText(), effect);
+        assert.equal(await planItem(id).locator('small').innerText(), rank + count + ' · ' + cost + ' pts');
+      }
+      await page.locator('[data-remove="vitalidad"]').click();
+      assert.match(await planItem('vitalidad').locator('span').innerText(), /\+20 /);
+      assert.equal(await planItem('vitalidad').locator('small').innerText(), rank + '4 · 32 pts');
       await el('personal').fill('0');
       await el('affordable').check();
       assert.equal(await el('empty').isVisible(), true);
@@ -65,7 +80,7 @@ const {createServer} = require('./preview.cjs');
       assert.equal(await page.locator('h1').innerText(), lang==='es'?'Ascensión':'Ascension');
     }
     assert.deepEqual(errors, []);
-    console.log('PASS: bilingual guide, navigation, XP boundaries, historical medals, current shop and mobile widths.');
+    console.log('PASS: bilingual guide, navigation, XP boundaries, historical medals, shop effects by rank and mobile widths.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));
