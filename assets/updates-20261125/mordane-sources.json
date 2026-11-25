@@ -1,0 +1,62 @@
+{
+  "mordane-1": {
+    "source": "assets/boss-raids/mordane/1-idle.webp",
+    "source_sha256": "b40387980769538ee751080326a6f268fa8992bf3a4147f57953de3719372595",
+    "output_sha256": "d7d26209c2c86197f40b395e2f5cfc71fff0822fa816e9126407236c40e37b85",
+    "method": "first atlas cell; alpha bounds crop; WebP quality 92",
+    "size": [
+      433,
+      430
+    ]
+  },
+  "mordane-2": {
+    "source": "assets/boss-raids/mordane/2-idle.webp",
+    "source_sha256": "f71531da08403b2afa695598e18ca2997406fd9815b99b5aa72207d65d982914",
+    "output_sha256": "6a61675f01a49fa9bf715af499c55386834b46be90059b2b6f38fbc2157b14a5",
+    "method": "first atlas cell; alpha bounds crop; WebP quality 92",
+    "size": [
+      424,
+      421
+    ]
+  },
+  "mordane-henry": {
+    "source": "assets/boss-raids/mordane/henry-idle.webp",
+    "source_sha256": "0c1f65cf311a565310736c36f8bb7a2732b5cef0df598664b0883d186a8e8d12",
+    "output_sha256": "dd705bcf2177f452c30db57f49e6da23f525ad7cdf2f4f393814e42297ae6823",
+    "method": "first atlas cell; alpha bounds crop; WebP quality 92",
+    "size": [
+      198,
+      260
+    ]
+  },
+  "mordane-morgan": {
+    "source": "assets/boss-raids/mordane/morgan-idle.webp",
+    "source_sha256": "0e02a2111e562d3ae057ea89d49fc813a980f419e940b492fad7a6da0292ab80",
+    "output_sha256": "7fd84acb5c76e4c2c4a6d3bf761937cb778177d1ec6eacc8b6f3a68b9082d88b",
+    "method": "first atlas cell; alpha bounds crop; WebP quality 92",
+    "size": [
+      207,
+      262
+    ]
+  },
+  "mordane-deck-1": {
+    "source": "assets/boss-raids/mordane/deck-1.webp",
+    "source_sha256": "948c9634e5ce37cfd73aa8d5c7b6c046d512ceb8664f16125c6db28b2389ddf8",
+    "output_sha256": "a54d0f95f1d26ad6664d75ab0f4381afa2c7213b3bfa1d2451cc6b35967d1a1b",
+    "method": "proportional resize to max 1400x900; WebP quality 88",
+    "size": [
+      1400,
+      788
+    ]
+  },
+  "mordane-deck-2": {
+    "source": "assets/boss-raids/mordane/deck-2.webp",
+    "source_sha256": "ea09b8fa6470a67966bcb23f7f6a769d00d80b45df645ee9c00aaa75f0b4292d",
+    "output_sha256": "c558c4fd575d674efa9c5530398a32aa900b571c749980f27b1fdb2341dc24f4",
+    "method": "proportional resize to max 1400x900; WebP quality 88",
+    "size": [
+      1400,
+      788
+    ]
+  }
+}

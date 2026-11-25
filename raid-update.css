@@ -1,0 +1,14 @@
+/* Illustrated crew guide; keeps the existing raid visual language. */
+.ru-mordane{--raid-accent:#80bfbd}
+.ru-scene .raid-figure{object-fit:contain;object-position:center bottom;max-height:88%}
+.ru-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#547c7660;border:1px solid #547c7660;border-radius:14px;overflow:hidden;margin:1.5rem 0 2.5rem}
+.ru-brief>div{display:flex;flex-direction:column;gap:.6rem;background:var(--panel,#10271f);padding:1.25rem}
+.ru-brief strong{font-size:1.1rem;color:var(--gold,#d9bf79)}
+.ru-brief span{font-size:.9rem;line-height:1.55}
+.ru-crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0}
+.ru-crew article{display:flex;flex-direction:column;align-items:center;border:1px solid #628c8055;border-radius:14px;padding:1.4rem;background:radial-gradient(ellipse at 50% 20%,#38696845,transparent 65%)}
+.ru-crew img{height:220px;width:100%;object-fit:contain;margin-bottom:1.25rem}
+.ru-crew h4{font-family:var(--font-display,Georgia,serif);font-size:1.7rem;margin:.3rem 0 .75rem;color:var(--gold,#d9bf79)}
+.ru-crew .b{font-size:1rem;line-height:1.7;margin-bottom:1rem}
+.ru-stat{font-size:.875rem;line-height:1.8;border-top:1px solid #628c8055;padding-top:1rem;margin-bottom:0}
+@media(max-width:600px){.ru-brief,.ru-crew{grid-template-columns:1fr}.ru-brief>div{padding:1rem 1.15rem}.ru-crew article{display:grid;grid-template-columns:85px minmax(0,1fr);gap:1rem;padding:1rem;align-items:start}.ru-crew img{height:170px;margin:0}.ru-crew h4{font-size:1.45rem}.ru-stat{font-size:.85rem}}

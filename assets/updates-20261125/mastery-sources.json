@@ -1,0 +1,43 @@
+{
+  "reviewed": "2026-11-25",
+  "sources": {
+    "balthier_mastery.py": "93453694f2504dc23f52e9ca4071df593ca5ba5c3b619a1c093c504807e38ecd",
+    "saya_mastery.py": "7a116ac2ff9bf1dd62813a8fbc77d9f1e873d87019c7dc75c5bac3d2f196ccac",
+    "joan_mastery.py": "ff080d80837ca5d79abe81110a17036a4cc2bb532774039c41b5dd76e020ae39",
+    "character_mastery.py": "5ab84754e1eba633ef78092b2bac31bc7166228781d60d6ff3d43783eff740bc",
+    "portal_characters.py": "e1c3c4fdf0bee0ee587b4ebc83f9f57e2900b2662dcb551d729ee395cc3aa813",
+    "character_market.py": "e113386ddbd7127f9343e8112d421b5b458c9e5156c41d5275e7264ad2851d20",
+    "character_catalog_discord.py": "5077ab2cf0485a33975dbc1a9f5f24f672f33108b6117700af7c8b767022a89d"
+  },
+  "images": {
+    "duskgunner": {
+      "source": "assets/combat-portraits/duskgunner-v1.png",
+      "source_sha256": "63b2a0c2635a4d1360bd78b6c91e126c96eda89fcced2c92ef47e55659087dbd",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "output_sha256": "ad593f673a54b2e64431e7c2e03b264e8633e8c4d9cfe31a678d83e7b1e04e14",
+      "width": 512,
+      "height": 512
+    },
+    "saya": {
+      "source": "assets/combat-portraits/saya-cutin-v1.png",
+      "source_sha256": "a20382b15338c1c322365997000065fbe1444890c7f381619d7ae65bdb69f762",
+      "crop": null,
+      "output_sha256": "45563b3e2e639de34e309001fc854970303972285630eeefbf6864312857f0a3",
+      "width": 700,
+      "height": 467
+    },
+    "forestbastion": {
+      "source": "assets/combat-portraits/forestbastion-v1.png",
+      "source_sha256": "033b5ea7263079224fc5bd56538ec729a22675d14bd535a46d0a075123781abb",
+      "crop": null,
+      "output_sha256": "2d6b481bdcaef7ed4ba7b85fa0defbddb8a385ade85e9980c823fae1e86301f0",
+      "width": 600,
+      "height": 900
+    }
+  }
+}

@@ -14,7 +14,8 @@
     "test:tutorial:rules": "node scripts/check-tutorial-rules.cjs",
     "test:tutorial": "node scripts/check-interactive-tutorial.cjs",
     "test:tutorial:intro": "node scripts/check-combat-orientation.cjs",
-    "test:sources": "python scripts/check-source-hashes.py"
+    "test:sources": "python scripts/check-source-hashes.py",
+    "test:journey": "node scripts/check-journey-update.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

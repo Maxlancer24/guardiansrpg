@@ -70,7 +70,7 @@ var DTR={
  "event only":"solo evento",
  "Once per combat, if no consumable can be used, restores up to 35 HP.":"Una vez por combate, si no se puede usar ningún consumible, restaura hasta 35 HP.",
  "Grants +10 Parry Defense only. It does not add STR or CON.":"Otorga solo +10 de Defensa de Parry. No suma STR ni CON.",
- "Once per combat, on lethal damage, has a 75% chance to revive you at 15% HP.":"Una vez por combate, ante daño letal, tiene un 75% de revivirte al 15% de HP.",
+ "Once per combat, survives lethal damage at 15% HP. Your next action has 25% exhaustion: reduced attack damage; healing and Parry defense are unaffected.":"Una vez por combate, sobrevive al daño letal con 15% de HP. Tu próxima acción tiene 25% de agotamiento: reduce el daño de ataque; no reduce curación ni defensa de Parry.",
  "Anti-pattern passive: deal +12% bonus damage if the target repeats the same action 2 or more times in a row.":"Pasiva anti-patrón: haces +12% de daño extra si el objetivo repite la misma acción 2 o más veces seguidas.",
  "First guard-break marks the target; marked targets take +18% team damage for one round.":"La primera rotura de guardia marca al objetivo; los marcados reciben +18% de daño del equipo durante una ronda.",
  "Once per combat, auto-revives one fallen ally at exactly 10% HP.":"Una vez por combate, revive automáticamente a un aliado caído con exactamente 10% de HP.",
@@ -362,7 +362,7 @@ Object.assign(DTR,{"🛡️ Warden's Vow passive: each time an ally is eliminate
 var CLANFORGE=[
  ["First Aid Kit","—",5000,"Once per combat, if no consumable can be used, restores up to 35 HP."],
  ["Aegis Tuner","+10 Parry Def",5600,"Grants +10 Parry Defense only. It does not add STR or CON."],
- ["Last Pulse Amulet","+1 CON, +20 HP",12500,"Once per combat, on lethal damage, has a 75% chance to revive you at 15% HP."],
+ ["Last Pulse Amulet","+1 CON, +20 HP",12500,"Once per combat, survives lethal damage at 15% HP. Your next action has 25% exhaustion: reduced attack damage; healing and Parry defense are unaffected."],
  ["Predictor Lens","+1 AGI, +10 Parry Def",13200,"Anti-pattern passive: deal +12% bonus damage if the target repeats the same action 2 or more times in a row."],
  ["Breach Core","+1 STR, +1 CON",14800,"First guard-break marks the target; marked targets take +18% team damage for one round."],
  ["Field Resuscitator","—",22000,"Once per combat, auto-revives one fallen ally at exactly 10% HP."]

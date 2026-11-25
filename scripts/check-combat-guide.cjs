@@ -32,6 +32,7 @@ const {createServer,root}=require('./preview.cjs');
    checks.push(`guide ${lang} ${width}: layout, 13 sections, 18 potions`);
   }
   await page.goto(base+'/es/combat-guide/');
+  await page.locator('#cg-questions').locator('..').locator('.ju-lesson > summary').click();
   const question=page.locator('.page.is-on .cg-faq details').first();await question.locator('summary').click();assert.equal(await question.getAttribute('open'),'');
   await page.locator('.ed-language').click();assert.ok(page.url().endsWith('/combat-guide/'));assert.equal(await page.locator('.page.is-on h1').innerText(),'Combat, step by step');
   await page.goBack();assert.equal(await page.locator('.page.is-on h1').innerText(),'El combate, paso a paso');checks.push('FAQ, language switch and back');
@@ -46,8 +47,9 @@ const {createServer,root}=require('./preview.cjs');
   await page.setViewportSize({width:1440,height:1000});
   await page.goto(base+'/es/combat-guide/');await page.locator('#themesw').click();
   await page.screenshot({path:path.join(out,'guide-es-light.png')});
-  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  const nojs=await browser.newPage({javaScriptEnabled:false,reducedMotion:'reduce',viewport:{width:390,height:844}});
   await nojs.goto(base+'/es/combat-guide/#cg-potions');
+  await nojs.locator('#cg-potions').locator('..').locator('.ju-lesson > summary').click();
   assert.equal(await nojs.locator('.cg-section').count(),13);assert.equal(await nojs.locator('#cg-potions').locator('..').locator('tbody tr').count(),18);
   assert.ok((await nojs.locator('main').innerText()).includes('600'));checks.push('No JavaScript: complete guide and native anchors');
   for(const pre of ['','es/'])for(const id of ['combat-guide','combat','consumables','tut-combat']){

@@ -1,0 +1,22 @@
+{
+  "reviewed": "2026-11-25",
+  "scope": "Story portal boundaries, mastery branches, Last Pulse/Last Vigil, base combat, progression, Mordane encounter. Earlier source manifest remains a separate review.",
+  "sources": {
+    "story_release.py": "e6ab014938f4b2c4f229ab5ec46a4d62ecad2659f1badfa05e5c03b96ae747d4",
+    "story_adventure.py": "452ebf8f7bbb20a983453d5fb7604e5d5f042aa4a2be26910bf0deeffa0143a8",
+    "portal_characters.py": "e1c3c4fdf0bee0ee587b4ebc83f9f57e2900b2662dcb551d729ee395cc3aa813",
+    "character_mastery.py": "5ab84754e1eba633ef78092b2bac31bc7166228781d60d6ff3d43783eff740bc",
+    "character_catalog_discord.py": "5077ab2cf0485a33975dbc1a9f5f24f672f33108b6117700af7c8b767022a89d",
+    "crafting_system.py": "9cf24ced2c874c4f01745a78792165c3c692b336a70f7fc4244fc304cfd35bc6",
+    "harrowmere_combat.py": "82c675e10337a5e314ea2819be6134979b80cb2d49e5f1b9db4b4b022559f170",
+    "combat_rules.py": "4970e08749a4613ba39e3ec87b92cacfc01dda45b0578c5e6afbf2845b6d2a84",
+    "main.py": "7dd14d2654671d1b3fb642a2560a81bc61025cf9bfc48ad05c70c3ae145917e1",
+    "daily_missions.py": "97105877849a6693b12f1c8febd2584d660058db85049370fce75cb376e5b360",
+    "bonds_system.py": "86dde2574c8b681c1555b72c38dc829707e950c34895413633ce7495b9cec18e",
+    "what_now_system.py": "bae7a24bd79997db180ca3869afe8187a2fb9fdb7153d0b54efcdbbb52961d4a",
+    "raid_mordane.py": "1727f91c70fbeb1966cb8fc3f7a4a95eda9076bb276d5225a950bf6531313805",
+    "raid_phases.py": "e5ba908b0b8484ddab9e8669c1259536fc31901f15ead010965e785e73a25c3e",
+    "boss_raid_config.py": "3cf2cc49c0291f247bc70dabe561efb677255c12bdc63e771f499a1147c8dfe8",
+    "boss_raid_panels.py": "2f1e41d3ea8d69d76397d5f6dbd19c9df06e61df99238c71fddc1c1801cbe17f"
+  }
+}

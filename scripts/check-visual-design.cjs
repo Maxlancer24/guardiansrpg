@@ -14,16 +14,16 @@ const {createServer,root}=require('./preview.cjs');
   const fit=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+label);
   for(const lang of ['en','es'])for(const width of [1440,768,390,320]){
    const pre=lang==='es'?'/es/':'/';await page.setViewportSize({width,height:1000});
-   await page.goto(base+pre);await page.locator('.nv-quick').waitFor();await fit('home '+width);
-   assert.equal(await page.locator('.nv-quick a').count(),3);
+   await page.goto(base+pre);await page.locator('.ju-paths').waitFor();await fit('home '+width);
+   assert.equal(await page.locator('.ju-paths a').count(),3);
    await page.locator('.nv-search').click();assert.equal(await page.locator('#q').evaluate(e=>e===document.activeElement),true);
    if(await page.locator('.rail.is-open').count())await page.locator('.ed-close-menu').click();
    await page.goto(base+pre+'combat-guide/');await page.locator('.page.is-on .nv-hero').waitFor();await fit('combat '+width);
    assert.equal(await page.locator('[data-start-tutorial]').count(),1);
    assert.equal(await page.locator('.it-frame').count(),0);
-   await page.goto(base+pre+'mastery/');assert.equal(await page.locator('.nv-roster img').count(),12);
+   await page.goto(base+pre+'mastery/');assert.equal(await page.locator('.nv-roster img').count(),15);
    for(const card of await page.locator('.fg-mastery').all()){
-    await card.evaluate(e=>e.open=true);assert.equal(await card.locator('.fg-stage').count(),6);assert.equal(await card.locator('.nv-branch').count(),4);await card.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode();})));await fit('mastery expanded '+width);await card.evaluate(e=>e.open=false);
+    await card.evaluate(e=>e.open=true);assert.equal(await card.locator('.fg-stage').count(),6);if(!(await card.getAttribute('class')).includes('mu-mastery'))assert.equal(await card.locator('.nv-branch').count(),4);await card.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode();})));await fit('mastery expanded '+width);await card.evaluate(e=>e.open=false);
    }
    await page.goto(base+pre+'valestia/');await page.locator('[data-atlas-expand]').waitFor();
    assert.ok(!await page.locator('[data-atlas-close]').isVisible());await page.locator('[data-atlas-expand]').click();
@@ -58,7 +58,7 @@ const {createServer,root}=require('./preview.cjs');
    }
    await page.goto(base+'/es/mastery/');await page.evaluate(()=>document.documentElement.dataset.theme='light');await page.locator('[data-open-mastery=jadewind]').click();await fit('light');await page.screenshot({path:path.join(out,'light-'+width+'.png')});
   }
-  const staticPage=await browser.newPage({javaScriptEnabled:false});await staticPage.goto(base+'/es/mastery/');assert.equal(await staticPage.locator('.nv-roster a').count(),12);assert.equal(await staticPage.locator('.nv-hero').count(),1);await staticPage.close();
+  const staticPage=await browser.newPage({javaScriptEnabled:false});await staticPage.goto(base+'/es/mastery/');assert.equal(await staticPage.locator('.nv-roster a').count(),15);assert.equal(await staticPage.locator('.nv-hero').count(),1);await staticPage.close();
   assert.deepEqual(errors,[]);assert.deepEqual([...new Set(missing)],[]);
   fs.writeFileSync(path.join(out,'visual-checks.json'),JSON.stringify({checks,errors,missing},null,2));console.log(JSON.stringify({passed:checks.length,checks:'home/search, tutorial entry, 12 mastery branches, map dialog/zoom/region/escape/focus/navigation, imagery, static HTML, light theme',out}));
  }finally{await browser.close();await new Promise(r=>server.close(r));}

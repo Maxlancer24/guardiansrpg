@@ -31,7 +31,7 @@ const {createServer,root}=require('./preview.cjs');
     if(id==='economy')assert.ok(!/Achievements for hitting|Logros por alcanzar/.test(text));
     if(id==='badges')assert.equal(await active.locator('.fg-badge').count(),37);
     if(id==='mastery'){
-     assert.equal(await active.locator('.fg-mastery').count(),12);
+     assert.equal(await active.locator('.fg-mastery').count(),15);
      await active.locator('[data-open-mastery="alchemist"]').click();
      assert.ok(await active.locator('#mastery-alchemist').getAttribute('open')!==null);
      assert.equal(await active.locator('#mastery-alchemist .fg-stage').count(),6);
