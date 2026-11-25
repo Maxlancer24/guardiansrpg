@@ -96,6 +96,7 @@ window.GuardiansEdition = function (ctx) {
   window.GuardiansMasteryUpdate(ctx);
   window.GuardiansRaidUpdate(ctx);
   window.GuardiansJourneyUpdate(ctx);
+  NAV[0][1].push(['ascension','Ascension & season points','Ascensión y puntos de temporada']);
   function header(){
     let el=document.querySelector('.ed-header');
     if(!el){el=document.createElement('header');el.className='ed-header';document.body.prepend(el);}

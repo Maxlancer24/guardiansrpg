@@ -3084,6 +3084,7 @@ function renderNav(){
   var acc=GACC[g[0]]||"var(--verdigris)";
   return '<details class="navgrp"><summary class="navgrp__t" style="color:'+acc+'">'+E(L(g[0],g[2]))+'</summary><div class="nav">'+
    g[1].map(function(p){
+    if(p[0]==="ascension") return '<a href="'+pageUrl("ascension")+'" data-p="ascension">'+window.GuardiansNavIcon("mastery")+L(p[1],p[2])+'</a>';
     return '<a href="#'+p[0]+'" data-p="'+p[0]+'" style="--accent:'+(PACC[p[0]]||"var(--brass)")+'">'+window.GuardiansNavIcon(p[0])+L(p[1],p[2])+(COUNTS[p[0]]?"<i>"+COUNTS[p[0]]+"</i>":"")+"</a>";
    }).join("")+"</div></details>";
  }).join("");
@@ -3273,6 +3274,7 @@ if(SITE_MODE){
    ON-SITE SEARCH — indexes pages + every named item and jumps to its page
    ══════════════════════════════════════════════════════════════════ */
 function goTo(id){
+ if(id==="ascension"){ location.assign(pageUrl(id)); return; }
  if(!PAGES[id]) id="home";
  if(SITE_MODE){ history.pushState({},"",pageUrl(id)); route(); }
  else { if(location.hash==="#"+id) route(); else location.hash="#"+id; }
@@ -3282,7 +3284,7 @@ var _SIX=null;
 function buildSearchIndex(){
  var ix=[], seen={};
  function add(label,pageId,kind){
-  if(!label||!PAGES[pageId]) return;
+  if(!label||(!PAGES[pageId]&&pageId!=="ascension")) return;
   var key=label+""+pageId; if(seen[key]) return; seen[key]=1;
   ix.push({l:String(label),p:pageId,k:kind});
  }
