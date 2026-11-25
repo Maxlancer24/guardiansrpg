@@ -101,7 +101,7 @@ def render(es):
 <title>{name} · The Guardians</title><meta name="description" content="{desc}">
 <link rel="canonical" href="https://guardiansrpg.com{path}ascension/">
 <link rel="alternate" hreflang="en" href="https://guardiansrpg.com/ascension/"><link rel="alternate" hreflang="es" href="https://guardiansrpg.com/es/ascension/"><link rel="alternate" hreflang="x-default" href="https://guardiansrpg.com/ascension/">
-<meta property="og:title" content="{name} · The Guardians"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://guardiansrpg.com/assets/ascension/liora.webp">
+<meta property="og:title" content="{name} · The Guardians"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://guardiansrpg.com/assets/ascension/liora-v2.webp">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/ascension/guide.css">
 <script id="asc-rules" type="application/json">{json.dumps(rules)}</script><script src="/ascension/guide.js" defer></script></head>
 <body><a class="skip" href="#main">{t("Skip to content","Saltar al contenido")}</a>
@@ -110,7 +110,7 @@ def render(es):
 <main id="main"><section class="hero"><div class="wrap hero-inner"><div class="intro"><p class="eyebrow">{t("Valestia • Season progression","Valestia • Progresión de temporada")}</p><h1>{name}</h1>
 <p class="lead">{t("Your next season starts at level 1. The points you earn along the way can shape every battle after it.","Tu próxima temporada empieza en nivel 1. Los puntos que ganes por el camino pueden cambiar cómo peleas en todas las que siguen.")}</p>
 <div class="links"><a class="primary" href="#calculator">{t("Estimate my points","Calcular mis puntos")}</a><a href="#catalog">{t("Explore rewards","Explorar premios")}</a></div></div>
-<figure><img src="/assets/ascension/liora.webp" width="960" height="640" alt="{t("Liora holding her rose staff","Liora con su báculo de rosas")}" fetchpriority="high"><figcaption><strong>Liora</strong><span>{liora} pts · {t("Exclusive character","Personaje exclusivo")}</span></figcaption></figure></div></section>
+<figure><img src="/assets/ascension/liora-v2.webp" width="960" height="640" alt="{t("Liora holding her rose staff","Liora con su báculo de rosas")}" fetchpriority="high"><figcaption><strong>Liora</strong><span>{liora} pts · {t("Exclusive character","Personaje exclusivo")}</span></figcaption></figure></div></section>
 <section class="wrap block" id="calculator"><h2>{t("How many points will I earn?","¿Cuántos puntos recibiré?")}</h2>
 <p class="sub">{t("Use your profile level and the XP shown within it. If you only know your level, leave partial XP at zero for a minimum estimate.","Usa el nivel de tu perfil y la XP que llevas dentro de ese nivel. Si solo sabes tu nivel, deja la XP parcial en cero para ver el mínimo.")}</p>
 <noscript><p>{t("Enable JavaScript to use the calculator and purchase planner. The catalog and season rules are available below.","Activa JavaScript para usar la calculadora y el planificador. El catálogo y las reglas están más abajo.")}</p></noscript>
