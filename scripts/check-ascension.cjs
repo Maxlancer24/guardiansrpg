@@ -46,13 +46,14 @@ const {createServer} = require('./preview.cjs');
       assert.equal(await el('selection').locator('small').innerText(), '120 pts');
       assert.match(await el('balance').innerText(), /120.*\b0\b/);
       await page.locator('[data-remove="liora"]').click();
-      await el('personal').fill('9000000');
+      await el('personal').fill('11560000');
       const planItem = id => page.locator('#selection li').filter({has:page.locator('[data-remove="' + id + '"]')});
       const rank = lang === 'es' ? 'Rango ' : 'Rank ';
       for (const [category, id, count, cost, effect] of [
-        ['BASIC', 'vitalidad', 5, 40, lang === 'es' ? /\+25 HP máximos/ : /\+25 maximum HP/],
-        ['BASIC', 'potencia', 2, 40, /\+2\s?%/],
-        ['PASSIVE', 'segundo_aire', 3, 84, /36 HP.*25\s?%/],
+        ['BASIC', 'vitalidad', 5, 60, lang === 'es' ? /\+25 HP máximos/ : /\+25 maximum HP/],
+        ['BASIC', 'potencia', 2, 56, /\+2\s?%/],
+        ['BASIC', 'fortuna', 2, 32, /\+2\s?%.*OIL/],
+        ['PASSIVE', 'segundo_aire', 3, 102, /36 HP.*25\s?%/],
         ['ACTIVE', 'auxilio', 3, 90, lang === 'es' ? /80 HP a otro aliado/ : /another living, wounded ally for 80 HP/],
       ]) {
         await el('category').selectOption(category);
@@ -60,9 +61,10 @@ const {createServer} = require('./preview.cjs');
         assert.match(await planItem(id).locator('span').innerText(), effect);
         assert.equal(await planItem(id).locator('small').innerText(), rank + count + ' · ' + cost + ' pts');
       }
+      assert.match(await el('balance').innerText(), /340.*\b0\b/);
       await page.locator('[data-remove="vitalidad"]').click();
       assert.match(await planItem('vitalidad').locator('span').innerText(), /\+20 /);
-      assert.equal(await planItem('vitalidad').locator('small').innerText(), rank + '4 · 32 pts');
+      assert.equal(await planItem('vitalidad').locator('small').innerText(), rank + '4 · 48 pts');
       await el('personal').fill('0');
       await el('affordable').check();
       assert.equal(await el('empty').isVisible(), true);
