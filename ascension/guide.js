@@ -85,7 +85,7 @@
         const benefit = document.createElement('span');
         benefit.textContent = effect.replace('{}', num(total));
         details.append(benefit);
-        meta.textContent = t('Rank ', 'Rango ') + num(e.count) + ' · ' + cost;
+        if (e.kind !== 'EXCHANGES') meta.textContent = t('Rank ', 'Rango ') + num(e.count) + ' · ' + cost;
       }
       details.append(meta);
       const remove = document.createElement('button');
