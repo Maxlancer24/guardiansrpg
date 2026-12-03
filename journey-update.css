@@ -46,3 +46,15 @@
 @media(prefers-reduced-motion:reduce){.ju-paths a,.ju-lesson>summary b{transition:none}}
 @media(max-width:700px){.mu-mastery .nv-character-intro{grid-template-columns:1fr}.mu-mastery .nv-character-intro>img{width:100%;max-width:260px;height:210px;margin:auto;object-fit:contain}}
 @media print{.ju-lesson-head button{display:none}}
+.qd-home{max-width:1180px;margin:0 auto;padding:76px 0 36px;scroll-margin-top:100px}
+.qd-heading{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:34px}
+.qd-heading h2{font:clamp(2rem,4vw,3.3rem)/1.1 Georgia,serif;margin:16px 0 0;letter-spacing:-.025em}
+.qd-heading p{font-size:1rem;line-height:1.8;margin:0 0 14px}.qd-heading span{font-size:.875rem;color:var(--brass)}
+.qd-heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.qd-hero{position:relative;display:block;min-height:370px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#102a25;text-decoration:none;color:#fff1db;transition:border-color .2s,transform .2s}
+.qd-hero>img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:34% center}
+.qd-hero>div{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#071a16 3%,#071a16dc 25%,transparent 75%)}
+.qd-hero h3{font:2.3rem Georgia,serif;color:#ffdfa4;margin:0 0 10px}.qd-hero p{font-size:1rem;line-height:1.5;margin:0 0 20px}.qd-hero strong{font-size:.95rem;background:#d4ba78;color:#11251d;border-radius:5px;padding:13px 18px;align-self:start}
+.qd-hero:hover{border-color:var(--brass);transform:translateY(-4px)}.qd-hero:focus-visible{outline:3px solid var(--brass);outline-offset:4px}.qd-foot{font-size:.95rem;line-height:1.8;margin:26px 0 0}.qd-foot a{color:var(--brass);text-underline-offset:4px}
+@media(max-width:1240px){.qd-home{margin:0 28px}}@media(max-width:700px){.qd-home{padding:42px 0 14px;margin:0 22px}.qd-heading{grid-template-columns:1fr;gap:20px}.qd-heroes{grid-template-columns:1fr;gap:16px}.qd-hero{min-height:310px}.qd-hero>img{object-position:center 30%}.qd-hero>div{padding:24px}.qd-hero p{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.qd-hero{transition:none}.qd-hero:hover{transform:none}}

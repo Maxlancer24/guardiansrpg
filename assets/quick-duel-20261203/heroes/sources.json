@@ -1,0 +1,756 @@
+{
+  "gidle": {
+    "source": "/assets/demo-battle/garrick-v1/idle.png",
+    "source_sha256": "423f563adc1bdcddbc78cf2cc25edd85000a382fa32a3f989976d06ff47f4239",
+    "output": "/assets/quick-duel-20261203/heroes/gidle.webp",
+    "output_sha256": "1526ff3d33a64b747c3865b71da4163a77867b80652bade3573fcbfa5b51b0e2",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2034896,
+    "output_bytes": 268488,
+    "alpha": "pixel-identical"
+  },
+  "gattack": {
+    "source": "/assets/demo-battle/garrick-v1/attack.png",
+    "source_sha256": "13a896a5fd11c474ab102ceb39b122512791103570474966c29e681e3b92969a",
+    "output": "/assets/quick-duel-20261203/heroes/gattack.webp",
+    "output_sha256": "fdb80b4e37ace63157c494b82fdaba247cd143d8a5028bb1e6a3803e5bda5d01",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1903807,
+    "output_bytes": 247150,
+    "alpha": "pixel-identical"
+  },
+  "gguard": {
+    "source": "/assets/demo-battle/garrick-v1/guard.png",
+    "source_sha256": "410d64794baa68cac0969f91055a842a6ad1f6b917acc717c7a7a23739f2d130",
+    "output": "/assets/quick-duel-20261203/heroes/gguard.webp",
+    "output_sha256": "53628af54e80cb3cf41c8dd3ae8cfb11fb4142f3952efe56f6b95e33a67b067f",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2028186,
+    "output_bytes": 265188,
+    "alpha": "pixel-identical"
+  },
+  "ghurt": {
+    "source": "/assets/demo-battle/garrick-v1/hurt.png",
+    "source_sha256": "017c3c3ef63279a487ec50bbb4aa1a1a58fe03634ffa556029678eb457180f41",
+    "output": "/assets/quick-duel-20261203/heroes/ghurt.webp",
+    "output_sha256": "c913bccbb8af1248827e8d477974ef0a6e1a55310778f4bea6a9f27cd3cfbcd2",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1282835,
+    "output_bytes": 280552,
+    "alpha": "pixel-identical"
+  },
+  "grest": {
+    "source": "/assets/demo-battle/garrick-v1/rest.png",
+    "source_sha256": "7fc270b1a48238ee5b279120fff6872c9b93a9112e1e63503bdc8600a627a126",
+    "output": "/assets/quick-duel-20261203/heroes/grest.webp",
+    "output_sha256": "146830b5a3dd4eb35365ff9785cf38b9f522cb1f9b3c2210fccfb24a7173126e",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1107028,
+    "output_bytes": 255848,
+    "alpha": "pixel-identical"
+  },
+  "gvictory": {
+    "source": "/assets/demo-battle/garrick-v1/victory.png",
+    "source_sha256": "87fe4c221e3bc2fbafcf7e7c059933469f30cff343858c427436a276e30582e6",
+    "output": "/assets/quick-duel-20261203/heroes/gvictory.webp",
+    "output_sha256": "a703790102e0974c8493c8dc192e487722a359ec6ffca92a47a07ec199a58074",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1104851,
+    "output_bytes": 254060,
+    "alpha": "pixel-identical"
+  },
+  "gdefeat": {
+    "source": "/assets/demo-battle/garrick-v1/defeat.png",
+    "source_sha256": "b129879d7d1bdcc666321b241d40690a2d0d5be3823b1542b6fc2a8201974d52",
+    "output": "/assets/quick-duel-20261203/heroes/gdefeat.webp",
+    "output_sha256": "249be9dfb0ab878e7e13dd1d0dc7befcc625b8d2e62a2c0a1e8d498ecede6cff",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1304558,
+    "output_bytes": 287090,
+    "alpha": "pixel-identical"
+  },
+  "gportrait": {
+    "source": "/assets/demo-battle/garrick-v1/portrait.png",
+    "source_sha256": "fb7c037e9b738059630629327017b906bdba4b9117ec6d26857add554115ab5c",
+    "output": "/assets/quick-duel-20261203/heroes/gportrait.webp",
+    "output_sha256": "6bb720724a4697dd45580dbd9ded1312ab97facad41a49d5c9366753ea7d1314",
+    "size": [
+      1024,
+      1536
+    ],
+    "source_bytes": 1693137,
+    "output_bytes": 179544,
+    "alpha": "pixel-identical"
+  },
+  "gmotion": {
+    "source": "/assets/demo-battle/garrick-motion-v1/motion.png",
+    "source_sha256": "77bf9ec9c53ab20adad764dd4938b271091fd7e6c0d9c3b2a2c755a964522cbd",
+    "output": "/assets/quick-duel-20261203/heroes/gmotion.webp",
+    "output_sha256": "3eb8294a8e22783b0019b09fdabc2ab51c3457c546f5719e9808ce953b7e2872",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1960776,
+    "output_bytes": 247736,
+    "alpha": "pixel-identical"
+  },
+  "jcutin": {
+    "source": "/assets/demo-battle/jessie-cutin-v3.png",
+    "source_sha256": "3e268e71962eef5d9de447630aa64fe3021c2ef0ed6b22846ddde91d8b688ef8",
+    "output": "/assets/quick-duel-20261203/heroes/jcutin.webp",
+    "output_sha256": "737c1356b7b988c21de1d02cad3d6c81333a0e541e8ac7357f529483386f0634",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2117461,
+    "output_bytes": 295078,
+    "alpha": "pixel-identical"
+  },
+  "gcutin": {
+    "source": "/assets/demo-battle/garrick-cutin-v3.png",
+    "source_sha256": "57a7d360b336be8bfbe0392a379cc026ad3779ed6fa3f9f37e62b202c6f4b2c2",
+    "output": "/assets/quick-duel-20261203/heroes/gcutin.webp",
+    "output_sha256": "a9518316f833990fc4db5e8db6a842efe365413e02a3487acb53d4e32ded8b63",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2185568,
+    "output_bytes": 276816,
+    "alpha": "pixel-identical"
+  },
+  "jportrait": {
+    "source": "/assets/demo-battle/jessie-cutin.png",
+    "source_sha256": "27318120e54f50a0972faf8cc0be60eb296d35f2e8b5bf6ec0e0bf779bfd7785",
+    "output": "/assets/quick-duel-20261203/heroes/jportrait.webp",
+    "output_sha256": "315d4d46b3fe07a2273c3667da769b61f4fd7b45c4260962c465b9f08c958b1d",
+    "size": [
+      1024,
+      1536
+    ],
+    "source_bytes": 1877350,
+    "output_bytes": 233552,
+    "alpha": "pixel-identical"
+  },
+  "jguard": {
+    "source": "/assets/demo-battle/jessie-defense-v1/guard.png",
+    "source_sha256": "38c2de70c942a061ab7283a2213165d5a31fa4500575cea9c833f12a8e7c84a6",
+    "output": "/assets/quick-duel-20261203/heroes/jguard.webp",
+    "output_sha256": "06a56b819d34b817ccd07beebb1207147aeac7ea135bb380d83a7deffe99f5e4",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2022730,
+    "output_bytes": 306412,
+    "alpha": "pixel-identical"
+  },
+  "jhurt": {
+    "source": "/assets/demo-battle/jessie-defense-v1/hurt.png",
+    "source_sha256": "6f108eb979e512e83fc3df9da2dea01e2cdb4ad621431ea58a6855574a14479e",
+    "output": "/assets/quick-duel-20261203/heroes/jhurt.webp",
+    "output_sha256": "d94ff7f04bb7a17b9d96a6dc6677224db27effb23a31038b60e18ff84e33005b",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 840852,
+    "output_bytes": 221400,
+    "alpha": "pixel-identical"
+  },
+  "jrest": {
+    "source": "/assets/demo-battle/jessie-lifecycle-v1/rest.png",
+    "source_sha256": "6b4ee7062f96198f2b8fffb25d0761e7b00e38e0dde0e0fa3472babf3c9efad5",
+    "output": "/assets/quick-duel-20261203/heroes/jrest.webp",
+    "output_sha256": "c0030238fc79e864253faca8794dd0374eca0fd9c6b2957b7923985af92f9ba2",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1081976,
+    "output_bytes": 272788,
+    "alpha": "pixel-identical"
+  },
+  "jdefeat": {
+    "source": "/assets/demo-battle/jessie-lifecycle-v1/defeat.png",
+    "source_sha256": "df050899587cb67af6e59263378e798e4e04da0ee9011fe548e00c16f97e46c1",
+    "output": "/assets/quick-duel-20261203/heroes/jdefeat.webp",
+    "output_sha256": "2968e11d255cc7d23d0d3c3fc8be6a056e319223995f211301b84f6bc78369b4",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1007743,
+    "output_bytes": 223690,
+    "alpha": "pixel-identical"
+  },
+  "ji0": {
+    "source": "/assets/demo-battle/jessie-idle-shot-v1/idle-00.png",
+    "source_sha256": "9c23ccbaaa984e9340f1f70a67c8d31b2de43d9e5f9cfc5e7132ced7a12da35a",
+    "output": "/assets/quick-duel-20261203/heroes/ji0.webp",
+    "output_sha256": "b683e2b35756f9e668fce21542fed21a123137cc105418779131781d859042bb",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 205430,
+    "output_bytes": 53908,
+    "alpha": "pixel-identical"
+  },
+  "ji5": {
+    "source": "/assets/demo-battle/jessie-idle-shot-v1/idle-05.png",
+    "source_sha256": "9982093983f59432d27d366d839917744626395a730867216fd4e0b898ff55ae",
+    "output": "/assets/quick-duel-20261203/heroes/ji5.webp",
+    "output_sha256": "d94a55c032ed2f34aadb410ce912a541eaae08db299e1eed250560220c6ee3da",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 209751,
+    "output_bytes": 54478,
+    "alpha": "pixel-identical"
+  },
+  "ji6": {
+    "source": "/assets/demo-battle/jessie-idle-shot-v1/idle-06.png",
+    "source_sha256": "a32886a1801c7850c2382ec1250f18bb5052efd03e08777c40fec5634336d0be",
+    "output": "/assets/quick-duel-20261203/heroes/ji6.webp",
+    "output_sha256": "302c5fe6e0b2e2681d91cc14f0ff5aae2a6f1b1ab0e9e9c56bd0031569e1f3d2",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 205544,
+    "output_bytes": 52974,
+    "alpha": "pixel-identical"
+  },
+  "ji7": {
+    "source": "/assets/demo-battle/jessie-idle-shot-v1/idle-07.png",
+    "source_sha256": "a7bae0ad260d0cae57e990fb13d47993769544fbaab4129268e0fb71bf7f0a38",
+    "output": "/assets/quick-duel-20261203/heroes/ji7.webp",
+    "output_sha256": "d27da3b99742edec86760e321786d69f5c0824d66f6dae5a08d49d08a816b1d6",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 204173,
+    "output_bytes": 52416,
+    "alpha": "pixel-identical"
+  },
+  "jp0": {
+    "source": "/assets/demo-battle/jessie-prep-v5/prep-0.png",
+    "source_sha256": "8345c909d45e4dc73eec0fc1e601ca132647e76220d2395d86815c0a95b8e82e",
+    "output": "/assets/quick-duel-20261203/heroes/jp0.webp",
+    "output_sha256": "efc0cef01d28799f40f331124e2d5e8db1038e0e2797476381bda632a8787869",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 189631,
+    "output_bytes": 47084,
+    "alpha": "pixel-identical"
+  },
+  "jw0": {
+    "source": "/assets/demo-battle/ambient-loops-v1/jessie-0.png",
+    "source_sha256": "1423da7e386622bdaa6583b0a8db0aae04d8e25bd0b6e2989f5ff63d55a5382a",
+    "output": "/assets/quick-duel-20261203/heroes/jw0.webp",
+    "output_sha256": "ddf842ce66af4537ac9ba76533467e584d401aa7c2aa850c43a3c9eb488c5996",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 191491,
+    "output_bytes": 45276,
+    "alpha": "pixel-identical"
+  },
+  "jp1": {
+    "source": "/assets/demo-battle/jessie-prep-v5/prep-1.png",
+    "source_sha256": "3c4a2f2af88ebb099dd177abc28666406476026409d21d16a6926df757ef3f9d",
+    "output": "/assets/quick-duel-20261203/heroes/jp1.webp",
+    "output_sha256": "e4883973669f49318897176d181631a94d54f7b66c55a19265fa27e47ca41745",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 190930,
+    "output_bytes": 47388,
+    "alpha": "pixel-identical"
+  },
+  "jw1": {
+    "source": "/assets/demo-battle/ambient-loops-v1/jessie-1.png",
+    "source_sha256": "64d7bffa96165cddc3a14f04e7e82909cec55959d5d419c682f1a057e1a753a4",
+    "output": "/assets/quick-duel-20261203/heroes/jw1.webp",
+    "output_sha256": "d420cb3b43eb3ee6c8d76366b864a15d21ebf1a7ac60c68f8c38f3339528f581",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 193126,
+    "output_bytes": 45374,
+    "alpha": "pixel-identical"
+  },
+  "jp2": {
+    "source": "/assets/demo-battle/jessie-prep-v5/prep-2.png",
+    "source_sha256": "748679f01138a1ea60c5769548aac6084f00462a07993a4c596260a6decdeab7",
+    "output": "/assets/quick-duel-20261203/heroes/jp2.webp",
+    "output_sha256": "03e4e3efc02e9a16bd236cffb5fd0d0e884e388ff7c28ba3328b33e0ba9e932d",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 192114,
+    "output_bytes": 47362,
+    "alpha": "pixel-identical"
+  },
+  "jw2": {
+    "source": "/assets/demo-battle/ambient-loops-v1/jessie-2.png",
+    "source_sha256": "46551613a560b71bcd82aa54717882da97f965a9d912cfcd26065df0247600dd",
+    "output": "/assets/quick-duel-20261203/heroes/jw2.webp",
+    "output_sha256": "099251943b8d14a672fa06f5ca2a8b1040595d949c1af319cebc46de0490eeae",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 199253,
+    "output_bytes": 45840,
+    "alpha": "pixel-identical"
+  },
+  "jp3": {
+    "source": "/assets/demo-battle/jessie-prep-v5/prep-3.png",
+    "source_sha256": "5abac961538a99a3e95cabb81c5beb7cb946c6fa3d4e9f56ad0bca6b68ff08bd",
+    "output": "/assets/quick-duel-20261203/heroes/jp3.webp",
+    "output_sha256": "ea9e47555fc753616e734cb791691f0a6ddfbf4ac6da623513d1ff3b9c1b3df2",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 188298,
+    "output_bytes": 46638,
+    "alpha": "pixel-identical"
+  },
+  "jw3": {
+    "source": "/assets/demo-battle/ambient-loops-v1/jessie-3.png",
+    "source_sha256": "e35ce90960cb428b204c3795693a4651755e8abd4167d58f545572fb05c2da15",
+    "output": "/assets/quick-duel-20261203/heroes/jw3.webp",
+    "output_sha256": "4dec0190440c67f92ba75c99b9d7f4f552e5642c9c211914d70822979553362d",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 193424,
+    "output_bytes": 45050,
+    "alpha": "pixel-identical"
+  },
+  "jr0": {
+    "source": "/assets/demo-battle/jessie-polish-v2/raise-0.png",
+    "source_sha256": "72e5e6300d0a639ba2abecd49ac741b2aac5664e5e09cdd99a7c53d0ffd9fb6d",
+    "output": "/assets/quick-duel-20261203/heroes/jr0.webp",
+    "output_sha256": "153904f776d440cf93fdafd284090c63006df2aea5d71d34429ada0181655d7d",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 189078,
+    "output_bytes": 49308,
+    "alpha": "pixel-identical"
+  },
+  "jr1": {
+    "source": "/assets/demo-battle/jessie-polish-v2/raise-1.png",
+    "source_sha256": "ec7481edc0103e6d951a1b0cfb8b9c766bdaa9d91f96e0cdd152ff28c9f2a28c",
+    "output": "/assets/quick-duel-20261203/heroes/jr1.webp",
+    "output_sha256": "6b064cb985f41fe58433873a2fdd5bc5cb4a2899694ceb29cf5800f04a4b6b81",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 186708,
+    "output_bytes": 48166,
+    "alpha": "pixel-identical"
+  },
+  "jr2": {
+    "source": "/assets/demo-battle/jessie-polish-v2/raise-2.png",
+    "source_sha256": "ef1fbca6304b0d80e03b374a203c91005a8e00dc8f9530309364ae0b7c15d2ff",
+    "output": "/assets/quick-duel-20261203/heroes/jr2.webp",
+    "output_sha256": "0786a99fee95b69aff3eb18edc02aa55095ef1704bcc5d7dcaaaadadc128df16",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 185022,
+    "output_bytes": 47592,
+    "alpha": "pixel-identical"
+  },
+  "jo1": {
+    "source": "/assets/demo-battle/jessie-other-hand-v1/frame-1.png",
+    "source_sha256": "f0d33eec589c65bd8be7d520692d6a083d9850a4f67f437aee5f35ed9c862742",
+    "output": "/assets/quick-duel-20261203/heroes/jo1.webp",
+    "output_sha256": "1ff676e83c8a9faa21a9f51c513320b2a88a7a2bc03f00ec52c34ea81d00f457",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 214966,
+    "output_bytes": 56472,
+    "alpha": "pixel-identical"
+  },
+  "jo2": {
+    "source": "/assets/demo-battle/jessie-other-hand-v1/frame-2.png",
+    "source_sha256": "0d4c71eea7e0111d39cdd7b9d3adc9de5852da8f93b42864011f792323ff45d8",
+    "output": "/assets/quick-duel-20261203/heroes/jo2.webp",
+    "output_sha256": "8e923570271572e18c80cbd096fc83f4dec207574c94afcf7c40a6be5b4a816b",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 211419,
+    "output_bytes": 56486,
+    "alpha": "pixel-identical"
+  },
+  "jo3": {
+    "source": "/assets/demo-battle/jessie-other-hand-v1/frame-3.png",
+    "source_sha256": "08e32227bf1704cf89841e694a8716e9f72fe5aacb3acd1c511e6fdd8389026f",
+    "output": "/assets/quick-duel-20261203/heroes/jo3.webp",
+    "output_sha256": "8a314c2af38723063ff0437f8f492a8a7eecf4c78126833639fa0fa11fc0adad",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 209113,
+    "output_bytes": 58510,
+    "alpha": "pixel-identical"
+  },
+  "jo5": {
+    "source": "/assets/demo-battle/jessie-other-hand-v1/frame-5.png",
+    "source_sha256": "2d769bfa29accf670dc1a248bb4812098093ea066fdcda51aa3b01b3a85c6301",
+    "output": "/assets/quick-duel-20261203/heroes/jo5.webp",
+    "output_sha256": "ed4dfb2055b6af4e10c58d259a79599f5c6bc67283e4333d35e396680d2c4269",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 209417,
+    "output_bytes": 56342,
+    "alpha": "pixel-identical"
+  },
+  "jo6": {
+    "source": "/assets/demo-battle/jessie-other-hand-v1/frame-6.png",
+    "source_sha256": "555ec12439685103b057fd3f0d8b7aee00412834a0c752b41d3e7caf91de8069",
+    "output": "/assets/quick-duel-20261203/heroes/jo6.webp",
+    "output_sha256": "19932f280950af1ae4c2c1dd501ba5735f54c3ba4e37e3e24b684f0b900ae818",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 218534,
+    "output_bytes": 59212,
+    "alpha": "pixel-identical"
+  },
+  "js0": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-0.png",
+    "source_sha256": "07ec7c4b11446a7250c39d7e94dd043664da67c527144f3cd23f69dfe0e3eb95",
+    "output": "/assets/quick-duel-20261203/heroes/js0.webp",
+    "output_sha256": "130e4c9617d7fd43ffc4c212f397dc9a2f9f3da253686841e27d0ed1c0e3f112",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 167316,
+    "output_bytes": 40866,
+    "alpha": "pixel-identical"
+  },
+  "js1": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-1.png",
+    "source_sha256": "9ccc1f30b200343fd3116f385abefdb1d6d9f52c4d74dc0d261c37ea32e0592e",
+    "output": "/assets/quick-duel-20261203/heroes/js1.webp",
+    "output_sha256": "6b0d90a7f5caa1f72dd78dbd0f0a04ddff9e14c87e844cfe8234bfd36aecd7b4",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 181620,
+    "output_bytes": 49188,
+    "alpha": "pixel-identical"
+  },
+  "js2": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-2.png",
+    "source_sha256": "e045ac74bb4c3638f5dd390ef48dfe728ae82b1f4706b293ba993fc1713fddb4",
+    "output": "/assets/quick-duel-20261203/heroes/js2.webp",
+    "output_sha256": "be16039679b3a6e2b89d5fd6897d2092770723ab0de95ad548c72bfd8ae0c348",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 185499,
+    "output_bytes": 46982,
+    "alpha": "pixel-identical"
+  },
+  "js3": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-3.png",
+    "source_sha256": "e8fef58a4942707146a0e359153179e07d1673ad373352c379cb42d040cbf641",
+    "output": "/assets/quick-duel-20261203/heroes/js3.webp",
+    "output_sha256": "4a1344a6ccf908aa2765578d9b02359e9dfaaaaf144af5a4bebee0bd23100394",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 182827,
+    "output_bytes": 45078,
+    "alpha": "pixel-identical"
+  },
+  "js4": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-4.png",
+    "source_sha256": "d43142d15c718771fe360c7ecdc413b9322a56d40098ca83d120ddabe4eb6cff",
+    "output": "/assets/quick-duel-20261203/heroes/js4.webp",
+    "output_sha256": "f920c001bcddb92b7002128e1d0e4df3a1db286e64072262ecc8fc269203532b",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 189405,
+    "output_bytes": 48468,
+    "alpha": "pixel-identical"
+  },
+  "js5": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-5.png",
+    "source_sha256": "953cc3146aad62e75ec7f6c769bbe9d65cd5be376c018937750ac96fcac6a976",
+    "output": "/assets/quick-duel-20261203/heroes/js5.webp",
+    "output_sha256": "94c0312973533477879b49a87519621329b3f4dfa296c3ad183bb995dd0c0d0a",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 186177,
+    "output_bytes": 47330,
+    "alpha": "pixel-identical"
+  },
+  "js6": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-6.png",
+    "source_sha256": "8a588def7b1c2a302d1070d7c579349f1d86ea6f1ee7ceafc6e67db4725a5b40",
+    "output": "/assets/quick-duel-20261203/heroes/js6.webp",
+    "output_sha256": "6daf60f253fe8bb8d90084196e23554cb88405cc5221f1e53958665fd9680955",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 183493,
+    "output_bytes": 46226,
+    "alpha": "pixel-identical"
+  },
+  "js7": {
+    "source": "/assets/demo-battle/jessie-special-v1/pose-7.png",
+    "source_sha256": "69e73dd3cc2e68d80c11b0de8a4a5a1424400b27c08d2a5cb751bb2bee482776",
+    "output": "/assets/quick-duel-20261203/heroes/js7.webp",
+    "output_sha256": "90068acf8622d9094d172de629144a3e22d74c78b036b04306d0f3980e98201b",
+    "size": [
+      768,
+      560
+    ],
+    "source_bytes": 212136,
+    "output_bytes": 53514,
+    "alpha": "pixel-identical"
+  },
+  "jrecoil": {
+    "source": "/assets/demo-battle/jessie-double-v4/recoil.png",
+    "source_sha256": "881e42be08700ee13522fd8d8f95db2eb80d6ba31757da4d1a26afe37edeecdf",
+    "output": "/assets/quick-duel-20261203/heroes/jrecoil.webp",
+    "output_sha256": "b4d00317674a0ddda0d969658520461175a6282e38cec56559e13bb408c26bc7",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 177646,
+    "output_bytes": 42142,
+    "alpha": "pixel-identical"
+  },
+  "jblink": {
+    "source": "/assets/demo-battle/jessie-acting-v3/blink.png",
+    "source_sha256": "7c080f2abd77dcc42b658f184022f13c1eb75ebbdfc9eef12021bd6f18903100",
+    "output": "/assets/quick-duel-20261203/heroes/jblink.webp",
+    "output_sha256": "cd4e6ef50ce92483b88a0e15e6241117bcf887485cf5bd5f547ed9443c55fec8",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 186819,
+    "output_bytes": 48602,
+    "alpha": "pixel-identical"
+  },
+  "jwinentry": {
+    "source": "/assets/demo-battle/combat-reactions-v1/jessie-4.png",
+    "source_sha256": "d1f6674f2aa56a24ca2ea1f783e09a7376dedea25851ae3251fb17e4e78286d2",
+    "output": "/assets/quick-duel-20261203/heroes/jwinentry.webp",
+    "output_sha256": "b73f1945efa914c7b605d4e71be6e65b0ec72273e4c358669b266f13c365fb4d",
+    "size": [
+      512,
+      560
+    ],
+    "source_bytes": 187797,
+    "output_bytes": 46210,
+    "alpha": "pixel-identical"
+  },
+  "zidle": {
+    "source": "/assets/demo-battle/zoe-v1/idle.png",
+    "source_sha256": "ef99a3eef583c88dd163547a406442bdf35481e6b96474b26a6c7a57385a102e",
+    "output": "/assets/quick-duel-20261203/heroes/zidle.webp",
+    "output_sha256": "b1c9df1019c1402a357b6c17f4519cfe209748ef45637a50e10e9fb7c1386b7c",
+    "size": [
+      1254,
+      1254
+    ],
+    "source_bytes": 1331972,
+    "output_bytes": 394172,
+    "alpha": "pixel-identical"
+  },
+  "zattack": {
+    "source": "/assets/demo-battle/zoe-v1/attack.png",
+    "source_sha256": "db8d8387f2e5eecdd10cdde5e2121957a15eb9d845fb1c5c03c0e17cc03a2777",
+    "output": "/assets/quick-duel-20261203/heroes/zattack.webp",
+    "output_sha256": "a491ba59bf872e0deb7da0f136d6f5bd678dde1da0e3a4d958def0ce7c4b79cc",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1858520,
+    "output_bytes": 260024,
+    "alpha": "pixel-identical"
+  },
+  "zparry": {
+    "source": "/assets/demo-battle/zoe-v1/parry.png",
+    "source_sha256": "53f1a30c5d1df02965bef45d277affc49bf0175b3e5885d2816cb1d184b40ebf",
+    "output": "/assets/quick-duel-20261203/heroes/zparry.webp",
+    "output_sha256": "f0487754ba86b4bed1c74334db804827992377091aa6d3b55d46242815ee60eb",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1968886,
+    "output_bytes": 293224,
+    "alpha": "pixel-identical"
+  },
+  "zhurt": {
+    "source": "/assets/demo-battle/zoe-v1/hurt.png",
+    "source_sha256": "7dcaed1f25e578a6ec4bcf7cf71925f4e0f49c558b93eb855c638485f82816dd",
+    "output": "/assets/quick-duel-20261203/heroes/zhurt.webp",
+    "output_sha256": "9da3cbccb5946e2bb01f2c9de9cb281c2dc1c7b340eda9e9ba1c4be54efd74ed",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1954275,
+    "output_bytes": 288446,
+    "alpha": "pixel-identical"
+  },
+  "zrest": {
+    "source": "/assets/demo-battle/zoe-v1/rest.png",
+    "source_sha256": "3da9bbd3a8bac380f5bde491efd2f24f10532d12c6f9d627e7de040aec843416",
+    "output": "/assets/quick-duel-20261203/heroes/zrest.webp",
+    "output_sha256": "2afb4be19628819026af45d2ff802b13dd6cfc92ee5996aa1db03a9477a4a799",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1815648,
+    "output_bytes": 255388,
+    "alpha": "pixel-identical"
+  },
+  "zvictory": {
+    "source": "/assets/demo-battle/zoe-v1/victory-v2.png",
+    "source_sha256": "7ebcbf4a25e049fe42cd88c809a45df689ea226d7ddeab59c88b5886fbb2271a",
+    "output": "/assets/quick-duel-20261203/heroes/zvictory.webp",
+    "output_sha256": "656eb7b4e9cda1437d320c7d91157ca772de8258f73d177190fb3e954239e171",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1917678,
+    "output_bytes": 280170,
+    "alpha": "pixel-identical"
+  },
+  "zdefeat": {
+    "source": "/assets/demo-battle/zoe-v1/defeat.png",
+    "source_sha256": "01fc4c85c7d9db43fc0d28fe873b3ba900787989b24597a6ac9422899d98db5d",
+    "output": "/assets/quick-duel-20261203/heroes/zdefeat.webp",
+    "output_sha256": "3fdf286a280ebc9aa793c6a841ff0fd019f07cf18a8e2b2952c4742c664df5eb",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1941606,
+    "output_bytes": 275026,
+    "alpha": "pixel-identical"
+  },
+  "zmotion": {
+    "source": "/assets/demo-battle/zoe-v1/motion.png",
+    "source_sha256": "2cc4e505fd3c933fe806a1e45e29428cf93c7f58bcc70dc2bc27af47b852b91f",
+    "output": "/assets/quick-duel-20261203/heroes/zmotion.webp",
+    "output_sha256": "e28e18def460872bccd27d31cce369672bf2d05fad4e6e8bf11ab9dae0f84cc4",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2030697,
+    "output_bytes": 311912,
+    "alpha": "pixel-identical"
+  },
+  "zspecial": {
+    "source": "/assets/demo-battle/zoe-v1/special.png",
+    "source_sha256": "0aa56f1bd9f7fc552d0036fb6f83d3d490ee3296b982dd8cbd6939707c6f37eb",
+    "output": "/assets/quick-duel-20261203/heroes/zspecial.webp",
+    "output_sha256": "f37b72378f6e18deb02aaa48f7f813580eb5d41ab51715260f1a376a9f0fc2d8",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 2023035,
+    "output_bytes": 313704,
+    "alpha": "pixel-identical"
+  },
+  "zcutin": {
+    "source": "/assets/demo-battle/zoe-v1/cutin.png",
+    "source_sha256": "bfea6edc63c59c1fbb394c16827c3e7755aa3ea384788fc73b1ba20c073dabc1",
+    "output": "/assets/quick-duel-20261203/heroes/zcutin.webp",
+    "output_sha256": "e25a61f96cc695a01daad5294ea4563eb878ad9fccbb785e7b87f7c8e8aa01ee",
+    "size": [
+      1536,
+      1024
+    ],
+    "source_bytes": 1805580,
+    "output_bytes": 218730,
+    "alpha": "pixel-identical"
+  },
+  "zprojectile": {
+    "source": "/assets/demo-battle/zoe-v1/projectile.png",
+    "source_sha256": "19c7ad63cdb7c6df2150908b752e80dde4dc03dd62b1ad6c90d3e9bd54e2ce93",
+    "output": "/assets/quick-duel-20261203/heroes/zprojectile.webp",
+    "output_sha256": "7d10fa08309fd05af07083c1c01dd6a8a3949fbd40c1df5ddd54f3d0cfa734f9",
+    "size": [
+      1774,
+      887
+    ],
+    "source_bytes": 405533,
+    "output_bytes": 73202,
+    "alpha": "pixel-identical"
+  }
+}

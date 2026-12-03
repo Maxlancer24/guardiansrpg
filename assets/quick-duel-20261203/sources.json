@@ -1,0 +1,256 @@
+{
+  "catalog_source": "assets/hunt-live/catalog.json",
+  "catalog_sha256": "653134b76ddd5ab852193f3be3d4df73ac5f84f8452f7704592e4e83530cd27a",
+  "sources": {
+    "starter_ruins-rubble-husk.webp": {
+      "source": "assets/hunt-live/starter_ruins-rubble-husk.webp",
+      "sha256": "f15ce3166aa153a2997300f5a3d40369829c348325adf3d910771ff870fb0d92",
+      "bytes": 139346
+    },
+    "starter_ruins-rubble-husk-attack-v1.webp": {
+      "source": "assets/hunt-live/starter_ruins-rubble-husk-attack-v1.webp",
+      "sha256": "b6144d1bc4d37f387ed1bc84ffe8ed2da20c4081ca1102690fcd4e28a5f9955f",
+      "bytes": 34918
+    },
+    "starter_ruins-background.jpg": {
+      "source": "assets/hunt-live/starter_ruins-background.jpg",
+      "sha256": "8ddf325204f00689ad4c2d09a693d69a7914d0eab784d77444da213bb1ccecbc",
+      "bytes": 201162
+    },
+    "black_lotus_wood-shadow-whelp.webp": {
+      "source": "assets/hunt-live/black_lotus_wood-shadow-whelp.webp",
+      "sha256": "8facdab9fe1ec60af9aabc7ff89e5886f82f35644c20a1dcd0e5a4d8be6e9e69",
+      "bytes": 97818
+    },
+    "black_lotus_wood-shadow-whelp-attack-v1.webp": {
+      "source": "assets/hunt-live/black_lotus_wood-shadow-whelp-attack-v1.webp",
+      "sha256": "0932292f112dced708d4bd121706d566217639a43c8ac66cdb23d1d92c970092",
+      "bytes": 20522
+    },
+    "black_lotus_wood-background.jpg": {
+      "source": "assets/hunt-live/black_lotus_wood-background.jpg",
+      "sha256": "0d58aa3447d54749388585d89cdada45d4378a25b164b0549ac54b1cf9102eff",
+      "bytes": 225138
+    },
+    "stormbay_docks-corsair.webp": {
+      "source": "assets/hunt-live/stormbay_docks-corsair.webp",
+      "sha256": "baa606d99f0a9765ebd9f808bc1e34508f6daf1611beb688ec55db1b88c071aa",
+      "bytes": 115534
+    },
+    "stormbay_docks-corsair-attack-v1.webp": {
+      "source": "assets/hunt-live/stormbay_docks-corsair-attack-v1.webp",
+      "sha256": "edab788a2a97e1a70f228de63b6eb8f342148cc9deda5008299eecd5c542ccc8",
+      "bytes": 26440
+    },
+    "stormbay_docks-background.jpg": {
+      "source": "assets/hunt-live/stormbay_docks-background.jpg",
+      "sha256": "75eea6a468182bada9ca312bf9c81cff398220f74834270a372339e44c1f386d",
+      "bytes": 197855
+    },
+    "rocky_chill_pass-frost-shard.webp": {
+      "source": "assets/hunt-live/rocky_chill_pass-frost-shard.webp",
+      "sha256": "492cc41b2ff22f3dc31c863dafc37eb4bf3251c3e75bc41f17b3dc5bb98d08a3",
+      "bytes": 169746
+    },
+    "rocky_chill_pass-frost-shard-attack-v1.webp": {
+      "source": "assets/hunt-live/rocky_chill_pass-frost-shard-attack-v1.webp",
+      "sha256": "f3e705f0ee505e1dc9b7b3ef906f8d4e13e0e4857e79dded4222e87852af18f7",
+      "bytes": 39292
+    },
+    "rocky_chill_pass-background.jpg": {
+      "source": "assets/hunt-live/rocky_chill_pass-background.jpg",
+      "sha256": "22cb811e42a49d855a435306a4fb4202d6ae6ebf51a98798de28c9869ddf60a0",
+      "bytes": 206083
+    },
+    "mist_forest-mist-wisp.webp": {
+      "source": "assets/hunt-live/mist_forest-mist-wisp.webp",
+      "sha256": "5b5f765b83cbf23ce3c3308f696cc83d71ddb81a9870d3d98199541323423f88",
+      "bytes": 67702
+    },
+    "mist_forest-mist-wisp-attack-v1.webp": {
+      "source": "assets/hunt-live/mist_forest-mist-wisp-attack-v1.webp",
+      "sha256": "2f89f5944da83f04a85d3e5ea2101a28dc377eb02df411479a2a248402cad89f",
+      "bytes": 18722
+    },
+    "mist_forest-background.jpg": {
+      "source": "assets/hunt-live/mist_forest-background.jpg",
+      "sha256": "7b5197a751e45600bb13f8b457a868875a46cd48f0918721473f41b2539c36cb",
+      "bytes": 230002
+    },
+    "crimson_plain-blaze-reaver.webp": {
+      "source": "assets/hunt-live/crimson_plain-blaze-reaver.webp",
+      "sha256": "d09ec182d68d74f2ecb42bc6dd8d0e5bcd2c182bd43bc494c1980f10d8b8a550",
+      "bytes": 61314
+    },
+    "crimson_plain-blaze-reaver-attack-v1.webp": {
+      "source": "assets/hunt-live/crimson_plain-blaze-reaver-attack-v1.webp",
+      "sha256": "0bda6481d5b8e710e7a649f147467dfa316132c8571c23203b6ad4f917ccf096",
+      "bytes": 17450
+    },
+    "crimson_plain-background.jpg": {
+      "source": "assets/hunt-live/crimson_plain-background.jpg",
+      "sha256": "a002e318281057e5c544ac495bb85e1cfbba43bad93f2de9a08a454159f66fe6",
+      "bytes": 163695
+    },
+    "dark_knight_sanctum-knight-of-the-void.webp": {
+      "source": "assets/hunt-live/dark_knight_sanctum-knight-of-the-void.webp",
+      "sha256": "e7cb248166cd0bd9fedc59a460c13b5ca754bb5eb900e885e859d73523003766",
+      "bytes": 89766
+    },
+    "dark_knight_sanctum-knight-of-the-void-attack-v1.webp": {
+      "source": "assets/hunt-live/dark_knight_sanctum-knight-of-the-void-attack-v1.webp",
+      "sha256": "e92b18431f67402508abdddeb0c73a0d3fa15efd5faf34ccefeafa33ea324cd2",
+      "bytes": 23020
+    },
+    "dark_knight_sanctum-background.jpg": {
+      "source": "assets/hunt-live/dark_knight_sanctum-background.jpg",
+      "sha256": "09667018d5cda0bbb251aacc5d2c76fbf89b90eee3937887c5b2d6e8c98258f0",
+      "bytes": 180577
+    },
+    "sunken_fang_archipelago-drowned-deckhand.webp": {
+      "source": "assets/hunt-live/sunken_fang_archipelago-drowned-deckhand.webp",
+      "sha256": "024069a95f8b9780ec4fa91f13dfa332b0cb444a68b57068acb36682cd55ae35",
+      "bytes": 83628
+    },
+    "sunken_fang_archipelago-drowned-deckhand-attack-v1.webp": {
+      "source": "assets/hunt-live/sunken_fang_archipelago-drowned-deckhand-attack-v1.webp",
+      "sha256": "51c17d3bed4baf872e53600ac8cd846434be37ad4a3fe32da90b70ad8004e32a",
+      "bytes": 25106
+    },
+    "sunken_fang_archipelago-background.jpg": {
+      "source": "assets/hunt-live/sunken_fang_archipelago-background.jpg",
+      "sha256": "890dcd0928b07c4bee1d75d96adaf118f848130b07d6896c63b7afad9e3584a6",
+      "bytes": 285641
+    },
+    "nyxhaven-frostbound-squire.webp": {
+      "source": "assets/hunt-live/nyxhaven-frostbound-squire.webp",
+      "sha256": "eb0373f3c86807e373fb33da85d77d20f61e305966fa538f0c788c2a40bb1dc0",
+      "bytes": 84034
+    },
+    "nyxhaven-frostbound-squire-attack-v1.webp": {
+      "source": "assets/hunt-live/nyxhaven-frostbound-squire-attack-v1.webp",
+      "sha256": "8eb7df63bf1afb0777704645fa781c714e3107b136a3944726ac91a559aa8062",
+      "bytes": 25976
+    },
+    "nyxhaven-background.jpg": {
+      "source": "assets/hunt-live/nyxhaven-background.jpg",
+      "sha256": "b5e7f180c200ff50afffe4c05510509e0b1172c6bdca7a40167d5337650394d2",
+      "bytes": 203842
+    },
+    "hollowstar_crater-gravity-warden.webp": {
+      "source": "assets/hunt-live/hollowstar_crater-gravity-warden.webp",
+      "sha256": "3c9f607d679a13952a7920a90602fab9cb20ada4384b4167c70fd8bf27c1ba6a",
+      "bytes": 134844
+    },
+    "hollowstar_crater-gravity-warden-attack-v1.webp": {
+      "source": "assets/hunt-live/hollowstar_crater-gravity-warden-attack-v1.webp",
+      "sha256": "19dd98b208feaa2dd14b76877e3b0731945ac7c90d0efa89556e29a1cc68442c",
+      "bytes": 36006
+    },
+    "hollowstar_crater-background.jpg": {
+      "source": "assets/hunt-live/hollowstar_crater-background.jpg",
+      "sha256": "17d3bd743d0d700941e9283b0e04497d4df95b66ee0c0524949a9842513ef0f5",
+      "bytes": 201381
+    },
+    "greywood-hollowbark-sapling.webp": {
+      "source": "assets/hunt-live/greywood-hollowbark-sapling.webp",
+      "sha256": "f280e5e8b164011205f8e08c78cc493e50d5af27fd95812bf3cd307eefba6f66",
+      "bytes": 200654
+    },
+    "greywood-hollowbark-sapling-attack-v1.webp": {
+      "source": "assets/hunt-live/greywood-hollowbark-sapling-attack-v1.webp",
+      "sha256": "fa639828e099acb004cac124134d11530de61d53b084433865046d459424a950",
+      "bytes": 46446
+    },
+    "greywood-background.jpg": {
+      "source": "assets/hunt-live/greywood-background.jpg",
+      "sha256": "7b4ec0b1b3f90c455eac232175c885369c79f5e46c4a9c577638014fbe35352a",
+      "bytes": 328492
+    },
+    "harrowmere-straw-reaper.webp": {
+      "source": "assets/hunt-live/harrowmere-straw-reaper.webp",
+      "sha256": "478a600028bf2f301ac434d3c4b644daf532cedc30bfcb69eca3c3c77975003a",
+      "bytes": 386282
+    },
+    "harrowmere-vigil-background.jpg": {
+      "source": "assets/hunt-live/harrowmere-vigil-background.jpg",
+      "sha256": "b762eccaf4180c33e9d6586766c1c59a0cbe3e94d86fa176e3d4a2f0aff63269",
+      "bytes": 342293
+    }
+  },
+  "portraits": {
+    "starter_ruins-rubble-husk-portrait.webp": {
+      "source": "assets/hunt-live/starter_ruins-rubble-husk.webp",
+      "source_sha256": "f15ce3166aa153a2997300f5a3d40369829c348325adf3d910771ff870fb0d92",
+      "output_sha256": "9b3e0b2eeeec6a32e70a2f8fcb2cc9add51b987e6c032355808f200756097335",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "black_lotus_wood-shadow-whelp-portrait.webp": {
+      "source": "assets/hunt-live/black_lotus_wood-shadow-whelp.webp",
+      "source_sha256": "8facdab9fe1ec60af9aabc7ff89e5886f82f35644c20a1dcd0e5a4d8be6e9e69",
+      "output_sha256": "a3ab007a9ddc523ed23003d58dc9ea544a488afc72e2a632a7e0afbad88214d8",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "stormbay_docks-corsair-portrait.webp": {
+      "source": "assets/hunt-live/stormbay_docks-corsair.webp",
+      "source_sha256": "baa606d99f0a9765ebd9f808bc1e34508f6daf1611beb688ec55db1b88c071aa",
+      "output_sha256": "69c762aee31192e67459eeb30ad758ea2d43fd6ba9ff9642fc61218be8b46ed9",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "rocky_chill_pass-frost-shard-portrait.webp": {
+      "source": "assets/hunt-live/rocky_chill_pass-frost-shard.webp",
+      "source_sha256": "492cc41b2ff22f3dc31c863dafc37eb4bf3251c3e75bc41f17b3dc5bb98d08a3",
+      "output_sha256": "5a4a60b155fafc5509b5a78d3abd0c45517a06606e071c5fc7c1bd410eb02093",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "mist_forest-mist-wisp-portrait.webp": {
+      "source": "assets/hunt-live/mist_forest-mist-wisp.webp",
+      "source_sha256": "5b5f765b83cbf23ce3c3308f696cc83d71ddb81a9870d3d98199541323423f88",
+      "output_sha256": "dbaf797dc1ceea4ede151c29d3d43fcc0f364445bd51ade35eed287f8f06fe98",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "crimson_plain-blaze-reaver-portrait.webp": {
+      "source": "assets/hunt-live/crimson_plain-blaze-reaver.webp",
+      "source_sha256": "d09ec182d68d74f2ecb42bc6dd8d0e5bcd2c182bd43bc494c1980f10d8b8a550",
+      "output_sha256": "b665203d7b6f555d1515fb5d1a756358ed8683f5c3b6fba0a55d981ae93d5f1b",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "dark_knight_sanctum-knight-of-the-void-portrait.webp": {
+      "source": "assets/hunt-live/dark_knight_sanctum-knight-of-the-void.webp",
+      "source_sha256": "e7cb248166cd0bd9fedc59a460c13b5ca754bb5eb900e885e859d73523003766",
+      "output_sha256": "8a9b612496d05c55c8c07302b695e94bcf2a84b21942808076bd7bcbede9ffce",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "sunken_fang_archipelago-drowned-deckhand-portrait.webp": {
+      "source": "assets/hunt-live/sunken_fang_archipelago-drowned-deckhand.webp",
+      "source_sha256": "024069a95f8b9780ec4fa91f13dfa332b0cb444a68b57068acb36682cd55ae35",
+      "output_sha256": "ad00cf3c3ab0c94897e93cb9ca0605e874d1135989833f945fa2c082ccaaa77e",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "nyxhaven-frostbound-squire-portrait.webp": {
+      "source": "assets/hunt-live/nyxhaven-frostbound-squire.webp",
+      "source_sha256": "eb0373f3c86807e373fb33da85d77d20f61e305966fa538f0c788c2a40bb1dc0",
+      "output_sha256": "ff03584828eef580ddc129ba0d61f68fa5c9e0e188182cd910d995cf1351a2a4",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "hollowstar_crater-gravity-warden-portrait.webp": {
+      "source": "assets/hunt-live/hollowstar_crater-gravity-warden.webp",
+      "source_sha256": "3c9f607d679a13952a7920a90602fab9cb20ada4384b4167c70fd8bf27c1ba6a",
+      "output_sha256": "d95794dd76516076ecc2266f8d23bea3d219854aaf38618727ca66aff0ad10e4",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "greywood-hollowbark-sapling-portrait.webp": {
+      "source": "assets/hunt-live/greywood-hollowbark-sapling.webp",
+      "source_sha256": "f280e5e8b164011205f8e08c78cc493e50d5af27fd95812bf3cd307eefba6f66",
+      "output_sha256": "67d5b219c0c997c6c170b3506ae6abaab71224d469e308324998b83d9d24432b",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    },
+    "harrowmere-straw-reaper-portrait.webp": {
+      "source": "assets/hunt-live/harrowmere-straw-reaper.webp",
+      "source_sha256": "478a600028bf2f301ac434d3c4b644daf532cedc30bfcb69eca3c3c77975003a",
+      "output_sha256": "8478ba849ed3882aea3f461407697e90d2087befee7a6263b3b6e1bd09e30f34",
+      "method": "First idle cell, alpha bounds cropped, maximum 220x250, lossless WebP"
+    }
+  },
+  "notes": "Current production Hunt strips copied byte-for-byte. Horizontal strips face left. No combat stats are exported; this is illustration data only."
+}

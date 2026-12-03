@@ -4,6 +4,7 @@
  'use strict';
  const R=typeof module!=='undefined'?require('../battle-practice/rules.js'):root.PracticeRules;
  const heroes={jessie:{str:9,agi:12,con:14},garrick:{str:14,agi:4,con:12},zoe:{str:14,agi:22,con:14}};
+ const dodgeChance=a=>a.agi<=10?Math.floor(a.agi/2):5+Math.floor((a.agi-10)/5);
  const copy=x=>JSON.parse(JSON.stringify(x)),even=n=>{const f=Math.floor(n);return n-f===.5?(f%2?f+1:f):Math.round(n)};
  class Battle extends R.Battle{
   constructor(key='zoe',rng=Math.random){if(!heroes[key])throw Error('invalid hero');super(heroes[key],{str:10,agi:6,con:15},rng);this.actors.forEach((a,i)=>Object.assign(a,{key:i?'warden':key,team:i,guard:false,dodgeBonus:0,noCrit:false}));}
@@ -20,7 +21,7 @@
    if(choice==='SPECIAL'&&hero.key==='garrick'){hero.used=true;hero.guard=true;emit('protection',0);}
    const strike=(a,b,special=false)=>{
     targeted.add(b.id);const ultra=!special&&a.ultra;let outcome='hit',crit=false;
-    if(!ultra&&this.roll(100)<=Math.min(100,R.chance(b)+b.dodgeBonus)){if(!special){a.focus=false;a.ultra=false;}emit('attack',a.id,{target:b.id,special,outcome:'dodge',amount:0});return;}
+    if(!ultra&&this.roll(100)<=Math.min(100,dodgeChance(b)+b.dodgeBonus)){if(!special){a.focus=false;a.ultra=false;}emit('attack',a.id,{target:b.id,special,outcome:'dodge',amount:0});return;}
     let raw=R.base(a,4+this.roll(11));if(!special){crit=!a.noCrit&&this.roll(100)<=R.chance(a);if(crit)raw*=1.5;a.focus=false;a.ultra=false;}raw=Math.max(1,Math.trunc(raw));
     let n;if(ultra){outcome='ultra';n=raw;}
     else if(!special&&(b.guard||actions[b.id]==='DEFEND')){const diff=raw-(b.con*5+b.str);if(diff<=0){emit('attack',a.id,{target:b.id,special,outcome:'parry',amount:0});emit('counter',b.id,{target:a.id,outcome:'hit',...damage(a,b.con*3+b.str,true)});return;}outcome='break';n=Math.max(1,Math.trunc(diff-b.agi*2.5));}

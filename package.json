@@ -15,7 +15,8 @@
     "test:tutorial": "node scripts/check-interactive-tutorial.cjs",
     "test:tutorial:intro": "node scripts/check-combat-orientation.cjs",
     "test:sources": "python scripts/check-source-hashes.py",
-    "test:journey": "node scripts/check-journey-update.cjs"
+    "test:journey": "node scripts/check-journey-update.cjs",
+    "test:quick-duel": "node scripts/check-quick-duel.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

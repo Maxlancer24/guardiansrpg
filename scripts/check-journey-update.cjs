@@ -16,8 +16,8 @@ const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'
   const fit=async label=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow: '+label);
   for(const lang of ['es','en'])for(const width of [1440,390,320]){
    await page.setViewportSize({width,height:950});const pre=lang==='es'?'/es/':'/';
-   await page.goto(base+pre);assert.equal(await page.locator('.ed-hero .ed-button').first().getAttribute('href'),pre+'combat-guide/#combat-visual');await fit('home');
-   await page.locator('.ed-hero .ed-button').first().click();await page.locator('[data-start-tutorial]').waitFor();
+   await page.goto(base+pre);assert.equal(await page.locator('.ed-hero .ed-button').first().getAttribute('href'),pre+'duel/');await fit('home');
+   await page.locator('.ed-hero .ed-button').first().click();await page.locator('.hero-list').waitFor();
    await page.goto(base+pre+'combat-guide/');assert.equal(await page.locator('.ju-lesson[open]').count(),0);const compact=await page.evaluate(()=>document.documentElement.scrollHeight);
    await page.locator('[data-lessons-all]').click();assert.equal(await page.locator('.ju-lesson[open]').count(),15);const expanded=await page.evaluate(()=>document.documentElement.scrollHeight);assert.ok(expanded>compact*1.5,'Lessons reduce scrolling');
    await page.locator('[data-lessons-all]').click();assert.equal(await page.locator('.ju-lesson[open]').count(),0);

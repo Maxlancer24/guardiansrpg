@@ -17,6 +17,7 @@ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
  src.jrecoil=root+'jessie-double-v4/recoil.png';src.jblink=root+'jessie-acting-v3/blink.png';src.jwinentry=root+'combat-reactions-v1/jessie-4.png';
 
 for(const k of [...Object.keys(ZOE_PACK.specs),'cutin','projectile'])src['z'+k]=root+'zoe-v1/'+(k==='victory'?'victory-v2':k)+'.png';
+for(const k of Object.keys(src))src[k]=window.DuelAssetURLs?.[src[k]]||src[k];
 const heroes={
  jessie:{name:'Jessie',portrait:src.jcutin,skill:tr('Fuego cruzado','Crossfire'),description:tr('Dos pistolas, un ataque. Presión ofensiva y Focus.','Two pistols, one attack. Offensive pressure and Focus.'),help:tr('Especial: dos golpes al 100% contra el rival. Ignora Parry, puede esquivarse y otorga Focus.','Special: two 100% strikes against the opponent. Bypasses Parry, can be dodged and grants Focus.')},
  garrick:{name:'Garrick',portrait:src.gcutin,skill:'No One Else',description:tr('Resiste, bloquea y contraataca.','Endure, block and counterattack.'),help:tr('Especial: activa protección antes de la iniciativa, usa Parry y reduce el daño recibido un 35% hasta fin de ronda. Un golpe letal lo deja en 1 HP y termina la protección. En 1v1 se protege a sí mismo.','Special: arms protection before initiative, uses Parry and reduces incoming damage by 35% until round end. A lethal hit leaves him at 1 HP and ends protection. In 1v1 he protects himself.')},
@@ -30,12 +31,31 @@ function sound(kind){if(!$('sound').checked)return;const a=new Audio(root+'audio
 function stopSounds(){for(const a of voices)a.pause();voices.clear()}
 function log(s){const li=document.createElement('li');li.textContent=s;$('log').append(li);while($('log').children.length>100)$('log').firstElementChild.remove()}
 function status(s){$('status').textContent=s}
-function name(id){return id===0?heroes[key].name:tr('Guardián Hollow','Hollow Warden')}
+let enemy=null;
+function name(id){return id===0?heroes[key].name:enemy?.name||tr('Rival','Opponent')}
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b}
 function loadAssets(keys){return Promise.all(keys.filter(k=>!imgs[k]).map(k=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{imgs[k]=im;ok()};im.onerror=()=>no(Error(src[k]));im.src=src[k]})))}
 for(const [id,h]of Object.entries(heroes)){const b=button('',()=>start(id));b.className='hero-choice';const im=document.createElement('img');im.src=h.portrait;im.alt=h.name;b.append(im);const title=document.createElement('h2');title.textContent=h.name;b.append(title);for(const [text,cls]of [[h.description,''],[Object.entries(DuelRules.heroes[id]).map(([k,v])=>k.toUpperCase()+' '+v).join(' · '),'stats'],[h.skill,''],[tr('Elegir →','Choose →'),'select-label']]){const p=document.createElement('p');p.textContent=text;p.className=cls;b.append(p)}$('hero-list').append(b)}
-async function start(id){if(loading)return;loading=true;$('selection-status').textContent=tr('Preparando a ','Preparing ')+heroes[id].name+'…';try{const prefix=id==='garrick'?'g':id==='zoe'?'z':'j';await loadAssets(Object.keys(src).filter(k=>k==='arena'||k.startsWith('w')||k.startsWith(prefix)));key=id;active=true;paused=matchMedia('(prefers-reduced-motion: reduce)').matches;$('select-screen').hidden=true;$('game-screen').hidden=false;reset();if(!rafStarted){rafStarted=true;requestAnimationFrame(tick)}$('battle-stage').scrollIntoView?.({block:'start'});$('select-actor').focus({preventScroll:true});}catch(e){$('selection-status').textContent=tr('No se pudo cargar el personaje. Vuelve a elegirlo para reintentar.','Could not load the hero. Choose again to retry.');console.error(e)}finally{loading=false}}
-function reset(){window.DemoAnalytics?.reset();status('');finishedAt=null;serial++;stopSounds();battle=new DuelRules.Battle(key);display=battle.snapshot();result=null;current=null;queue=[];t=0;clock=0;last=0;labels=[];bursts=[];struck={};deadAt={};guardStarted={};eventBeat=0;variant=0;ready=true;choice=null;intent=battle.chooseEnemy();$('log').replaceChildren();$('result').hidden=true;$('result-panel').hidden=true;$('feedback-panel').hidden=true;$('hero-heading').textContent=heroes[key].name;$('hero-help').textContent=heroes[key].help;$('feedback-mode').textContent='1v1 · '+heroes[key].name;ui();}
+async function start(id){
+ if(loading||!heroes[id])return;
+ loading=true;active=false;ready=false;const request=++serial;stopSounds();
+ const candidates=DuelEnemies.filter(e=>e.id!==enemy?.id),next=candidates[Math.floor(Math.random()*candidates.length)]||DuelEnemies[0];
+ $('selection-status').textContent=tr('Preparando a ','Preparing ')+heroes[id].name+'…';status(tr('Buscando un nuevo rival…','Finding a new opponent…'));
+ try{
+  const prefix=id==='garrick'?'g':id==='zoe'?'z':'j',base='hunt-'+next.id;
+  src[base+'-idle']=next.idle.src;src[base+'-attack']=next.attack.src;src[base+'-arena']=next.background;
+  await loadAssets([...Object.keys(src).filter(k=>!k.startsWith('hunt-')&&k.startsWith(prefix)),base+'-idle',base+'-attack',base+'-arena']);
+  if(request!==serial)return;
+  enemy=next;key=id;active=true;paused=false;$('select-screen').hidden=true;$('game-screen').hidden=false;
+  reset();if(!rafStarted){rafStarted=true;requestAnimationFrame(tick)}
+  $('battle-stage').scrollIntoView?.({block:'start'});$('select-actor').focus({preventScroll:true});
+ }catch(e){
+  if(request!==serial)return;
+  $('game-screen').hidden=true;$('select-screen').hidden=false;
+  $('selection-status').textContent=tr('No se pudo cargar el combate. Elige un personaje para reintentar.','Could not load the battle. Choose a hero to retry.');
+ }finally{loading=false}
+}
+function reset(){window.DemoAnalytics?.reset();status('');finishedAt=null;serial++;stopSounds();battle=new DuelRules.Battle(key);display=battle.snapshot();result=null;current=null;queue=[];t=0;clock=0;last=0;labels=[];bursts=[];struck={};deadAt={};guardStarted={};eventBeat=0;variant=0;ready=true;choice=null;intent=battle.chooseEnemy();$('log').replaceChildren();$('result').hidden=true;$('result-panel').hidden=true;$('feedback-panel').hidden=true;$('hero-heading').textContent=heroes[key].name+' · '+enemy.name;$('encounter-region').textContent=enemy.regionName;$('select-target').setAttribute('aria-label',tr('Elegir objetivo: ','Choose target: ')+enemy.name);$('hero-help').textContent=heroes[key].help;$('feedback-mode').textContent='1v1 · '+heroes[key].name;ui();}
 function ui(){
  if(!display)return;
  const done=Boolean(result?.finished&&!current&&!queue.length);
@@ -43,12 +63,12 @@ function ui(){
  for(const a of display.actors){
   const card=document.createElement('article');card.className='fighter';
   const state=a.hp<=0?tr('Caído','Down'):a.guard?tr('Protección','Protection'):a.ultra?'Ultra Focus':a.focus?'Focus':tr('Sin bonificación','No bonus');
-  const portrait=a.id===0?heroes[key].portrait:src.wi0;
+  const portrait=a.id===0?heroes[key].portrait:enemy.portrait;
   card.innerHTML='<details><summary><img src="'+portrait+'" alt=""><span>'+name(a.id)+'</span><small>STR · AGI · CON ⌄</small></summary><p>STR '+a.str+' · AGI '+a.agi+' · CON '+a.con+'</p></details><progress max="'+a.max+'" value="'+a.hp+'" aria-label="'+name(a.id)+' HP"></progress><p>'+a.hp+' / '+a.max+' HP <span class="state">'+state+'</span></p>';
   $('cards').append(card);
  }
  $('round-label').textContent=tr('Ronda ','Round ')+display.round+' · '+(done?tr('Combate finalizado','Battle complete'):ready?tr('Tu decisión','Your decision'):tr('Resolviendo las acciones','Resolving actions'));
- $('enemy-intent').textContent=done?tr('Combate finalizado','Battle complete'):ready?tr('El guardián prepara: ','The warden prepares: ')+actions[intent]:tr('Observa el resultado de tu decisión.','Watch your decision play out.');
+ $('enemy-intent').textContent=done?tr('Combate finalizado','Battle complete'):ready?name(1)+tr(' prepara: ',' prepares: ')+actions[intent]:tr('Observa el resultado de tu decisión.','Watch your decision play out.');
  $('turn-tip').textContent=done?'':intent==='ATTACK'?tr('Parry puede bloquear y contraatacar. Descansar ahora te expone a más daño.','Parry can block and counter. Resting now exposes you to extra damage.'):intent==='DEFEND'?tr('El rival se protege. Puedes aprovechar para descansar.','The opponent is guarding. You can take the opportunity to rest.'):tr('Atacar interrumpe la recuperación del rival.','Attacking interrupts the opponent’s recovery.');
  $('pause').textContent=paused?tr('Continuar','Resume'):tr('Pausar','Pause');
  $('plans').replaceChildren();const row=document.createElement('div');row.className='action-picker';
@@ -139,7 +159,7 @@ else if(age>=0&&age<600){mode='hurt';f=age<170?1:age<370?2:age<470?3:0}
 else if(e&&e.actor===id&&['rest','rest-start'].includes(e.type)){mode='rest';f=t<220?0:t<600?1:t<1020?2:3}
 else if(e&&e.actor===id&&['attack','counter'].includes(e.type)){mode='attack';f=t<400?0:t<750?1:t<1120?2:t<1280?3:t<1500?4:5}
 else if(guard||(e?.type==='protection'&&id===0)){mode='guard';const pulse=bursts.findLast(b=>b.id===id&&b.parry&&clock-b.at<360);f=guardFrame(key==='garrick'&&id===0?1:0,clock-(guardStarted[id]??clock),pulse?clock-pulse.at:Infinity);if(e?.type==='round-end'){f=0;if(t>=220)mode='idle'}}
-if(id===1){let img='wi'+[0,1,2,3,2,1][Math.floor(clock/250)%6],floor=1050;if(mode==='defeat')img=death<240?'whurt':death<1080?'wkneel':'wfallen';else if(mode==='hurt')img='whurt';else if(mode==='attack'){img='wa'+(t<650?2:t<900?3:t<1120?4:t<1280?5:t<1550?6:7);floor=1238}whole(img,p.x,p.y,.235,720.5,floor);return}
+if(id===1){drawHuntEnemy(mode,p,age,death);return}
 if(key==='garrick'){if(mode==='attack'){const phase=garrickAttackPose(t);garrick(phase.mode,phase.f,p)}else garrick(mode,f,p);return}
 if(key==='zoe'){
  if(mode==='defeat'){zFrame('defeat',Math.min(5,Math.floor(death/210)),p);return}
@@ -165,8 +185,25 @@ if(key==='zoe'){
   }
 
 }
+function drawHuntEnemy(mode,p,age,death){
+ const sequence=(rows,time,loop=true)=>{const duration=rows.reduce((sum,r)=>sum+r[1],0);let elapsed=loop?Math.max(0,time)%duration:Math.max(0,time);for(const [frame,ms] of rows){if(elapsed<ms)return frame;elapsed-=ms}return rows.at(-1)[0]};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let pack=enemy.idle,img='hunt-'+enemy.id+'-idle',frame=sequence(pack.sequence,reduced?0:clock);
+ if(mode==='attack'){
+  const a=enemy.attack,time=t<=1120?t/1120*a.impact:a.impact+(t-1120)/980*(a.duration-a.impact);
+  if(time>=a.start&&time<a.end){pack=a;img='hunt-'+enemy.id+'-attack';frame=sequence(a.sequence,time-a.start,false);}
+ }else if(mode==='hurt'||mode==='defeat')frame=enemy.idle.hurtFrame??0;
+ const float=enemy.floating?-25:0,scale=.85;
+ ctx.save();
+ if(mode==='defeat')ctx.globalAlpha=1-.65*ease(death/700);
+ drawFrame(img,[frame*pack.cell[0],0,...pack.cell],p.x,p.y+float+(mode==='defeat'?14*ease(death/700):0),pack.anchor[0],pack.anchor[1],scale);
+ if(mode==='guard'){
+  ctx.strokeStyle='#b5e9da';ctx.lineWidth=3;ctx.globalAlpha=.65;ctx.beginPath();ctx.arc(p.x,p.y-115,100,-Math.PI*.6,Math.PI*.6);ctx.stroke();
+ }
+ ctx.restore();
+}
 function positions(){const ps=homes.map(p=>({...p})),e=current;if(!e)return ps;
-if(['attack','counter'].includes(e.type)){const a=ps[e.actor],b=ps[e.target];if(e.actor===0&&key==='garrick')ps[0]=garrickTravel(t,a,b,matchMedia('(prefers-reduced-motion: reduce)').matches);else if(e.actor===1){const u=ease((t-300)/350)*(1-ease((t-1550)/550));a.x=lerp(a.x,b.x+135,u);a.y=lerp(a.y,b.y,u)}}
+if(['attack','counter'].includes(e.type)){const a=ps[e.actor],b=ps[e.target];if(e.actor===0&&key==='garrick')ps[0]=garrickTravel(t,a,b,matchMedia('(prefers-reduced-motion: reduce)').matches);else if(e.actor===1&&enemy.attack.kind!=='cast'){const u=ease((t-300)/350)*(1-ease((t-1550)/550));a.x=lerp(a.x,b.x+135,u);a.y=lerp(a.y,b.y,u)}}
 if(e.type==='cinematic'){const st=sceneTime();ps[0].x+=70*ease((st-900)/350)*(1-ease((st-3600)/650))}return ps}
 function txt(s,x,y,size=18,color='#fff0d7',align='center'){ctx.fillStyle=color;ctx.font='600 '+size+'px Georgia';ctx.textAlign=align;ctx.fillText(s,x,y)}
  function glow(p,color,alpha){const g=ctx.createRadialGradient(p.x,p.y-115,10,p.x,p.y-115,135);g.addColorStop(0,color+alpha+')');g.addColorStop(1,color+'0)');ctx.fillStyle=g;ctx.fillRect(p.x-140,p.y-260,280,290);}
@@ -201,6 +238,10 @@ function txt(s,x,y,size=18,color='#fff0d7',align='center'){ctx.fillStyle=color;c
  }
 
 function effects(ps){if(!$('effects').checked)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(current?.actor===1&&['attack','counter'].includes(current.type)&&enemy.attack.kind==='cast'&&t>=600&&t<1120){
+ const k=clamp((t-600)/520),emitter=enemy.attack.emitter||[-85,-130],x=lerp(ps[1].x+emitter[0]*.85,ps[0].x,k),y=lerp(ps[1].y+emitter[1]*.85,ps[0].y-135,k);
+ ctx.save();ctx.fillStyle=enemy.attack.color||'#a7dfff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=reduced?0:22;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();ctx.restore();
+}
 for(const a of display.actors){if(a.hp<=0)continue;if(a.focus||a.ultra)glow(ps[a.id],a.ultra?'rgba(255,212,108,':'rgba(100,255,220,',.15);if(a.guard||a.dodgeBonus)glow(ps[a.id],'rgba(160,237,183,',.18)}
 if(current?.type==='zoe-special'){const p=ps[0];glow(p,'rgba(116,249,209,',.18*(1+Math.sin(t*.007)));if(t>1800&&t<2350)glow(ps[1],'rgba(120,211,192,',.15)}
 if(current&&['rest','rest-start'].includes(current.type))glow(ps[current.actor],'rgba(110,248,210,',.12+.05*Math.sin(t*.005));
@@ -243,7 +284,7 @@ function frameCamera(){
  return {h,zoom,x,y,ground};
 }
 function render(){if(!display)return;const camera=frameCamera();ctx.clearRect(0,0,1280,camera.h);
- const bg=imgs.arena,scale=Math.max(1280/bg.width,camera.h/bg.height);
+ const bg=imgs['hunt-'+enemy.id+'-arena'],scale=Math.max(1280/bg.width,camera.h/bg.height);
  const by=Math.max(camera.h-bg.height*scale,Math.min(0,camera.ground-bg.height*.70*scale));
  ctx.drawImage(bg,(1280-bg.width*scale)/2,by,bg.width*scale,bg.height*scale);
  ctx.fillStyle='#03100c33';ctx.fillRect(0,0,1280,camera.h);
@@ -253,11 +294,12 @@ if($('effects').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches
 for(const l of labels){const k=clamp((clock-l.at)/1300),p=ps[l.id],lane=l.lane||0;ctx.save();ctx.globalAlpha=1-k;txt(String(l.value),p.x+[-38,38,-80,80,0][lane%5],p.y-250-40*Math.floor(lane/2)-50*k,22,l.color);ctx.restore()}ctx.restore();ctx.save();ctx.translate(0,(camera.h-650)/2);cutin();ctx.restore()}
 function tick(now){const dt=last?Math.min(now-last,80)*1.5:0;last=now;if(active){if(!paused){clock+=dt;if(current){t+=dt;while(eventBeat<current.beats.length&&t>=current.beats[eventBeat].at)beat(current.beats[eventBeat++]);if(t>=current.duration)commit()}labels=labels.filter(x=>clock-x.at<1300);bursts=bursts.filter(x=>clock-x.at<550)}render()}requestAnimationFrame(tick)}
 function changeHero(){serial++;active=false;ready=false;current=null;queue=[];stopSounds();$('game-screen').hidden=true;$('select-screen').hidden=false;$('selection-status').textContent='';$('hero-list').querySelector('button')?.focus({preventScroll:true})}
-$('replay').onclick=()=>{paused=false;reset()};$('give-feedback').onclick=()=>{$('feedback-panel').hidden=false;$('feedback-text').focus()};$('reset').onclick=()=>{if(active)reset()};$('change-hero').onclick=changeHero;$('pause').onclick=()=>{paused=!paused;if(paused)stopSounds();ui()};$('sound').onchange=()=>{if(!$('sound').checked)stopSounds()};
+$('replay').onclick=()=>start(key);$('give-feedback').onclick=()=>{$('feedback-panel').hidden=false;$('feedback-text').focus()};$('reset').onclick=()=>{if(active)reset()};$('change-hero').onclick=changeHero;$('pause').onclick=()=>{paused=!paused;if(paused)stopSounds();ui()};$('sound').onchange=()=>{if(!$('sound').checked)stopSounds()};
 $('confirm-action').onclick=submit;
 $('select-actor').onclick=()=>{if(ready&&!paused){$('plans').hidden=false;$('plans').firstElementChild?.firstElementChild?.focus({preventScroll:true})}};
 $('select-target').onclick=()=>{if(ready&&!paused)$('confirm-action').focus({preventScroll:true})};
-$('scene-replay').onclick=()=>{paused=false;reset()};
-window.duelSnapshot=()=>({key,ready,paused,event:current?.type,display:clone(display),resolved:battle?.snapshot(),result:result?.winner});
+$('scene-replay').onclick=()=>start(key);
+window.duelSnapshot=()=>({key,enemy:enemy?.id,loading,ready,paused,event:current?.type,display:display?clone(display):null,resolved:battle?.snapshot(),result:result?.winner});
+const initialHero=new URLSearchParams(location.search).get('hero');if(heroes[initialHero])start(initialHero);
 DemoFeedbackForm.attach({get victory(){return result?.winner===0},get defeat(){return result?.winner===1},get round(){return display?.round||0}},es,()=> '1v1-'+key);
 })();
