@@ -17,6 +17,15 @@ const {createServer} = require('./preview.cjs');
     for (const [lang, path] of [['es','/es/'], ['en','/']]) {
       await page.goto(base + path + 'ascension/');
       const el = id => page.locator('#' + id);
+      const refund = el('vitality-refund');
+      assert.deepEqual(await refund.locator('code').allTextContents(), ['!refund_ascension', '!refund_ascension confirm']);
+      assert.match(await refund.innerText(), lang === 'es' ? /12 puntos de Ascensión/ : /12 Ascension points/);
+      assert.match(await refund.innerText(), lang === 'es' ? /una sola vez/ : /once/);
+      const barrier = page.locator('[data-item="barrera_inicial"]');
+      assert.equal(await barrier.getAttribute('data-price'), '10');
+      assert.equal(await barrier.getAttribute('data-base'), '5');
+      assert.equal(await barrier.getAttribute('data-step'), '5');
+      assert.match(await barrier.innerText(), lang === 'es' ? /primer turno/ : /first turn/);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
       assert.equal(await page.locator('[data-item]').count(), 24);
       assert.equal(await page.locator('[data-group="EXTERNAL"],[data-item="slot_global"],[data-item="slot_season"]').count(), 0);
@@ -65,7 +74,7 @@ const {createServer} = require('./preview.cjs');
       const planItem = id => page.locator('#selection li').filter({has:page.locator('[data-remove="' + id + '"]')});
       const rank = lang === 'es' ? 'Rango ' : 'Rank ';
       for (const [category, id, count, cost, effect] of [
-        ['BASIC', 'vitalidad', 5, 60, lang === 'es' ? /\+25 HP máximos/ : /\+25 maximum HP/],
+        ['BASIC', 'vitalidad', 5, 60, lang === 'es' ? /\+15 HP máximos/ : /\+15 maximum HP/],
         ['BASIC', 'potencia', 2, 56, /\+2\s?%/],
         ['BASIC', 'fortuna', 2, 32, /\+2\s?%.*OIL/],
         ['PASSIVE', 'segundo_aire', 3, 102, /36 HP.*25\s?%/],
@@ -78,7 +87,7 @@ const {createServer} = require('./preview.cjs');
       }
       assert.match(await el('balance').innerText(), /340.*\b0\b/);
       await page.locator('[data-remove="vitalidad"]').click();
-      assert.match(await planItem('vitalidad').locator('span').innerText(), /\+20 /);
+      assert.match(await planItem('vitalidad').locator('span').innerText(), /\+12 /);
       assert.equal(await planItem('vitalidad').locator('small').innerText(), rank + '4 · 48 pts');
       await el('personal').fill('0');
       await el('affordable').check();
