@@ -97,10 +97,11 @@ window.GuardiansEdition = function (ctx) {
   window.GuardiansRaidUpdate(ctx);
   window.GuardiansJourneyUpdate(ctx);
   NAV[0][1].push(['ascension','Ascension & season points','Ascensión y puntos de temporada']);
+  window.GuardiansReadingGuide(ctx);
   function header(){
     let el=document.querySelector('.ed-header');
     if(!el){el=document.createElement('header');el.className='ed-header';document.body.prepend(el);}
-    el.innerHTML=`<a class="ed-brand" href="${url('')}"><img src="/assets/guardians-emblem.png" width="42" height="42" alt=""><span>THE <b>GUARDIANS</b><small>VALESTIA</small></span></a><nav aria-label="${L('Main navigation','Navegación principal')}">${link('valestia','The world','El mundo')}${link('mastery','Characters','Personajes')}${link('start','How to play','Cómo jugar')}${link('changelog','Journal','Novedades')}</nav><div class="ed-header-tools"><a class="ed-language" href="${L('/es/','/')}" hreflang="${L('es','en')}" aria-label="${L('Cambiar a español','Switch to English')}">${L('ES','EN')}</a><a class="ed-header-portal" href="${portal}">${L('Player portal','Portal del jugador')} <span aria-hidden="true">↗</span></a><button type="button" class="ed-menu" aria-controls="rail" aria-expanded="false">${L('Guide','Guía')} ☰</button></div>`;
+    el.innerHTML=`<a class="ed-brand" href="${url('')}"><img src="/assets/guardians-emblem.png" width="42" height="42" alt=""><span>THE <b>GUARDIANS</b><small>VALESTIA</small></span></a><nav aria-label="${L('Main navigation','Navegación principal')}">${link('start','First steps','Primeros pasos')}${link('combat-guide','Learn combat','Aprender a combatir')}${link('valestia','World map','Mapa del mundo')}</nav><div class="ed-header-tools"><a class="ed-language" href="${L('/es/','/')}" hreflang="${L('es','en')}" aria-label="${L('Cambiar a español','Switch to English')}">${L('ES','EN')}</a><a class="ed-header-portal" href="${portal}">${L('Player portal','Portal del jugador')} <span aria-hidden="true">↗</span></a><button type="button" class="ed-menu" aria-controls="rail" aria-expanded="false">${L('Guide','Guía')} ☰</button></div>`;
     el.querySelector('.ed-menu').addEventListener('click',()=>document.getElementById('burger').click());
     const rail=document.getElementById('rail');
     let close=rail.querySelector('.ed-close-menu');
@@ -109,13 +110,17 @@ window.GuardiansEdition = function (ctx) {
     close.onclick=()=>{document.getElementById('burger').click();document.querySelector('.ed-menu').focus();};
     window.GuardiansDesignHeader(el);
   }
+  let lastGuide;
   function route(id){
     window.GuardiansVisualRoute(id);
+    window.GuardiansReadingIndex(document.getElementById('pg-'+id),L);
     window.GuardiansJourneyRoute();
     window.GuardiansHeroMotion?.route(id,L);
     document.body.classList.toggle('ed-home',id==='home');
     const lang=document.querySelector('.ed-language');
     if(lang)lang.href=L('/es/','/')+(id==='home'?'':id+'/');
+    if(lastGuide!==id) document.querySelectorAll('#nav .navgrp[open]').forEach(group=>{group.open=false;});
+    lastGuide=id;
     document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.p===id){a.setAttribute('aria-current','page');const group=a.closest('details');if(group)group.open=true;}else a.removeAttribute('aria-current');});
     document.getElementById('main').querySelectorAll('.page:not(.is-on)').forEach(p=>{p.setAttribute('aria-hidden','true');});
     document.querySelector('.page.is-on')?.removeAttribute('aria-hidden');
