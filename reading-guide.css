@@ -6,7 +6,7 @@
 .read-steps h2,.read-next h2 { margin:0 0 .45rem; font:600 clamp(1.35rem,3.4vw,1.85rem)/1.2 var(--serif); }
 .read-steps p,.read-next p,.page > p.b { max-width:66ch; font-size:1.05rem; line-height:1.72; }
 .read-steps p,.read-next p { margin:.4rem 0 .65rem; }
-.read-steps a,.read-links a,.read-index a,.read-next a { text-underline-offset:.22em; font-weight:600; }
+.read-steps a,.read-links a,.read-index a,.read-next a { color:inherit; text-decoration:underline; text-decoration-color:var(--brass); text-underline-offset:.22em; font-weight:600; }
 .read-next,.read-index { background:var(--bg-raised); border:1px solid var(--rule-strong); border-radius:.75rem; padding:1.15rem 1.35rem; margin:1rem 0 1.6rem; }
 .read-index summary { cursor:pointer; font-weight:650; }
 .read-topic { border-block-end:1px solid var(--rule-strong); padding:.3rem 0; }
