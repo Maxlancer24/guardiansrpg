@@ -39,16 +39,18 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     hero.querySelector('.ed-hero-subtitle').remove();
     hero.querySelector('.ed-hero-copy > p:not(.ed-label)').textContent = L('Join Jessie, Zoe and Garrick to defend Valestia. Try your first battle here, without an account.', 'Defiende Valestia junto a Jessie, Zoe y Garrick. Prueba tu primera batalla aquí, sin crear una cuenta.');
     hero.querySelector('.ed-actions').innerHTML = `<a class="ed-button" href="${url('combat-guide','#combat-visual')}">${L('Learn to fight','Aprender a combatir')}</a><a class="ed-button ed-button-ghost" href="${url('start')}">${L('Start in Discord','Empezar en Discord')}</a>`;
-    hero.querySelector('small').outerHTML = `<a class="film-link" id="trailer" href="/assets/guardians-trailer.mp4" aria-haspopup="dialog">
+    hero.querySelector('small').remove();
+    hero.querySelector('h1').insertAdjacentHTML('afterend', `<a class="film-link" id="trailer" href="/assets/guardians-trailer.mp4" aria-haspopup="dialog">
       <span class="film-shot"><img src="/assets/trailer-bridge.webp" width="1000" height="562" alt=""><span aria-hidden="true"></span></span>
-      <span class="film-title">${L('Watch the trailer','Ver tráiler')}<time datetime="PT54S">0:54</time></span>
-    </a>`;
+      <span class="film-title">${L('Watch the trailer','Ver tráiler')}</span><time datetime="PT54S">0:54</time>
+    </a>`);
     hero.querySelector('.ed-hero-bottom').remove();
     const quick = find('.qd-home');
     quick.querySelector('.ed-label').remove();
     quick.querySelector('h2').textContent = L('Choose your hero','Elige a tu héroe');
     quick.querySelector('.qd-heading div + div p').textContent = L('Try a quick battle against a random Hunt enemy. Each hero has a different special move.', 'Juega una partida rápida contra un enemigo aleatorio de Hunt. Cada héroe tiene un ataque especial distinto.');
     quick.querySelector('.qd-heading div + div span').remove();
+    quick.querySelector('.qd-jessie p').textContent = L('Use Special to see “Two problems. Two bullets.”', 'Usa Especial para ver «Dos problemas. Dos balas».');
     quick.querySelector('.qd-foot').remove();
     const world = find('.ed-world');
     world.querySelector('figure').innerHTML = '<img loading="lazy" src="/assets/trailer-campfire.webp" alt="" width="920" height="518">';

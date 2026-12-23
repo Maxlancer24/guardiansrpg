@@ -11,7 +11,7 @@
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);},lerp=(a,b,t)=>a+(b-a)*t;
  let team=['jessie','garrick'],draftTeam=[...team],selecting=true,finishedAt=null;
  const actorKey=id=>display?.actors[id]?.key;
- const skillName=id=>actorKey(id)==='zoe'?'I pay attention':actorKey(id)==='garrick'?'No One Else':tr('Fuego cruzado','Crossfire');
+ const skillName=id=>actorKey(id)==='zoe'?'I pay attention':actorKey(id)==='garrick'?'No One Else':tr('Dos problemas. Dos balas.','Two problems. Two bullets.');
  let battle,display,queue=[],current=null,result=null,t=0,clock=0,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,ready=false,loaded=false,labels=[],bursts=[],struck={},deadAt={},eventBeat=0,variant=0,selected={},enemyPlans={},serial=0;
  for(const key of ['idle','attack','guard','hurt','rest','victory','defeat','portrait'])src['g'+key]=root+'garrick-v1/'+key+'.png';
  src.gmotion=root+'garrick-motion-v1/motion.png';
@@ -31,7 +31,19 @@
  const clone=x=>JSON.parse(JSON.stringify(x));
  function log(s){const li=document.createElement('li');li.textContent=s;$('log').append(li);while($('log').children.length>100)$('log').firstElementChild.remove();$('log').scrollTop=$('log').scrollHeight;}
  function status(s){$('status').textContent=s;}
- function reset(){window.DemoAnalytics?.reset();serial++;stopSounds();battle=new TeamRules.Battle(Math.random,team);finishedAt=null;activeAlly=0;guardStarted={};team.forEach((k,i)=>{names[i]=shortNames[i]=k[0].toUpperCase()+k.slice(1)});$('team-heading').textContent=names.slice(0,2).join(' + ');display=battle.snapshot();queue=[];current=null;result=null;t=0;clock=0;labels=[];bursts=[];struck={};deadAt={};variant=0;ready=true;selected={};enemyPlans=battle.intents();$('log').replaceChildren();$('result').hidden=true;ui();}
+ const jessieScene = window.createJessieScene({
+  tr,
+  nameOf: id => names[id],
+  showState(state) {
+    for (const actor of state.actors) {
+      if (actor.hp <= 0 && display.actors[actor.id].hp > 0) deadAt[actor.id] = clock;
+    }
+    display = clone(state);
+    ui();
+  },
+  commit
+});
+function reset(){jessieScene.stop();window.DemoAnalytics?.reset();serial++;stopSounds();battle=new TeamRules.Battle(Math.random,team);finishedAt=null;activeAlly=0;guardStarted={};team.forEach((k,i)=>{names[i]=shortNames[i]=k[0].toUpperCase()+k.slice(1)});$('team-heading').textContent=names.slice(0,2).join(' + ');display=battle.snapshot();queue=[];current=null;result=null;t=0;clock=0;labels=[];bursts=[];struck={};deadAt={};variant=0;ready=true;selected={};enemyPlans=battle.intents();$('log').replaceChildren();$('result').hidden=true;ui();}
  let activeAlly=0,guardStarted={};
  const needsTarget=(id,p)=>p&&['ATTACK','SPECIAL'].includes(p.action)&&!(actorKey(id)==='garrick'&&p.action==='SPECIAL');
  function choose(id){if(selecting||!ready||paused||display.actors[id].hp<=0)return;if(id<2)activeAlly=id;else if(needsTarget(activeAlly,selected[activeAlly]))selected[activeAlly].target=id;ui();}
@@ -72,7 +84,9 @@
  if(actorKey(e.actor)==='jessie'&&e.type==='attack'){const n=Math.floor(e.amount/2);return [{at:1980,target:e.target,amount:n,outcome:e.outcome},{at:2280,target:e.target,amount:e.amount-n,outcome:e.outcome}];}
  return [{at:actorKey(e.actor)==='zoe'?1040:actorKey(e.actor)==='jessie'?505:1120,target:e.target,amount:e.amount,outcome:e.outcome}];}
  function begin(){current=queue.shift();t=0;eventBeat=0;if(!current){display=clone(result.next);ready=!result.finished;enemyPlans=battle.intents();if(result.finished){window.DemoAnalytics?.finish(result.winner);finishedAt=clock;$('result').hidden=false;$('result').textContent=result.winner===0?tr('VICTORIA · ','VICTORY · ')+names.slice(0,2).join(' + '):tr('DERROTA · Puedes probar otra estrategia.','DEFEAT · Try another strategy.');status($('result').textContent);}ui();return;}
-  current.duration=eventDuration(current);current.beats=impacts(current);if(current.type==='attack'&&actorKey(current.actor)==='jessie'){current.variant=variant;variant=1-variant;}
+  current.duration=eventDuration(current);current.beats=impacts(current);
+  if (current.type === 'cinematic' && actorKey(current.actor) === 'jessie') jessieScene.play(current);
+  if(current.type==='attack'&&actorKey(current.actor)==='jessie'){current.variant=variant;variant=1-variant;}
   if(current.type==='protection'){display.actors[current.actor].guard=true;guardStarted[current.actor]??=clock;}
   const n=current.actor===null?'':names[current.actor];status(n+' · '+(current.type==='protection'?tr('Protege a todo el equipo','Protects the whole team'):['cinematic','zoe-special'].includes(current.type)?skillName(current.actor):current.type==='counter'?tr('Contraataque','Counterattack'):actions[current.type.toUpperCase()]||tr('Resolviendo','Resolving')));ui();
  }
@@ -274,7 +288,25 @@ function projectile(ps){
   if(ready&&!paused&&display.actors[activeAlly]?.hp>0){const p=selected[activeAlly];for(const id of [activeAlly,...(needsTarget(activeAlly,p)?[p.target]:[])]){const pos=ps[id];txt(id<2?tr('▼ ACCIÓN','▼ ACTION'):tr('▼ OBJETIVO','▼ TARGET'),pos.x,pos.y-280,18,id<2?'#a6ffdf':'#ffe1a3');}}
   ctx.restore();cutin();
  }
- function tick(now){if(selecting){last=now;requestAnimationFrame(tick);return;}const dt=last?Math.min(now-last,80)*1.5:0;last=now;if(!paused){clock+=dt;if(current){t+=dt;while(eventBeat<current.beats.length&&t>=current.beats[eventBeat].at)beat(current.beats[eventBeat++]);if(t>=current.duration)commit();}labels=labels.filter(x=>clock-x.at<1300);bursts=bursts.filter(x=>clock-x.at<550);}render();requestAnimationFrame(tick);}
+ function tick(now) {
+  const dt = last ? Math.min(now - last, 80) * 1.5 : 0;
+  last = now;
+  requestAnimationFrame(tick);
+  if (jessieScene.update(paused || selecting) || selecting) return;
+  if (!paused) {
+    clock += dt;
+    if (current) {
+      t += dt;
+      while (eventBeat < current.beats.length && t >= current.beats[eventBeat].at) {
+        beat(current.beats[eventBeat++]);
+      }
+      if (t >= current.duration) commit();
+    }
+    labels = labels.filter(x => clock - x.at < 1300);
+    bursts = bursts.filter(x => clock - x.at < 550);
+  }
+  render();
+}
  $('confirm').onclick=submit;$('reset').onclick=()=>{if(loaded)reset();};$('pause').onclick=()=>{paused=!paused;if(paused)stopSounds();$('pause').textContent=paused?tr('Continuar','Resume'):tr('Pausar','Pause');ui();};$('sound').onchange=()=>{if(!$('sound').checked)stopSounds();};
 
  function selectorUI(){
