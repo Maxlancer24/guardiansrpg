@@ -34,6 +34,10 @@ p{color:#d5e0e6;margin:8px 0 12px}
 #choose .note{color:var(--muted);font-size:14px}
 progress{accent-color:var(--gold);margin:20px}
 header{margin-bottom:12px}
+#mix{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 24px;background:var(--panel);padding:10px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:9px}
+#mix label{margin:0;font-size:14px}
+#mix output{width:40px;text-align:right;color:var(--gold)}
+#mix input{accent-color:var(--gold);cursor:pointer}
 .board{display:grid;grid-template-columns:minmax(0,1fr) clamp(354px,31vw,410px);gap:16px;align-items:start}
 .left,aside,dialog{border-radius:13px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
 #boss{padding:12px 16px}

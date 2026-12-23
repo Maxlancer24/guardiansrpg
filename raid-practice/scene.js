@@ -11,26 +11,20 @@ function frame(p,t,loop){
 }
 window.GuardianAnimation={frame};
 const heroRoot='/assets/demo-battle/';
-const audio={shot:heroRoot+'audio-v1/shot.wav',parry:heroRoot+'audio-v1/parry.wav',axe:heroRoot+'audio-v1/axe.wav',
-  breath:'/raid-practice/art/vareth/vareth-ashen-breath-v1.wav',fire:'/raid-practice/art/vareth/vareth-fireball-v1.wav',
-  impact:'/raid-practice/art/vareth/vareth-impact.wav',fleet:'/raid-practice/art/mordane/fleet-broadside.wav'};
 const jessie=Object.fromEntries(Object.entries(RaidArt.jessie).map(([k,v])=>[k,{...v,file:v.src}]));
 class RaidScene{
  constructor(canvas,change,finish){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.change=change;this.finish=finish;
   this.fx=new RaidEffects();this.images=new Map();this.imgs={};this.allies=raidAllies(this.c,this.imgs);
-  this.voices=new Set();this.speed=2;this.last=0;this.ready=false;this.loading=0;
+  this.mixer=new RaidMixer(this.fx);this.speed=2;this.last=0;this.ready=false;this.loading=0;
   this.tick=this.tick.bind(this);requestAnimationFrame(this.tick);
  }
- sound(key){
-  if(!this.fx.sound||document.hidden)return;
-  const a=new Audio(audio[key]);a.volume=.32;this.voices.add(a);
-  a.onended=a.onerror=()=>this.voices.delete(a);a.play().catch(a.onerror);
- }
- quiet(){for(const a of this.voices)a.pause();this.voices.clear()}
- stop(){this.ready=false;this.loading++;this.quiet();this.batch=null;this.current=null;this.mordaneFX=null}
+ sound(key,rate){this.mixer.cue(key,rate)}
+ quiet(){this.mixer.quiet()}
+ stop(){this.ready=false;this.loading++;this.mixer.stop();this.batch=null;this.current=null;this.mordaneFX=null}
  async load(id,progress){
   this.stop();const serial=this.loading;
+  this.mixer.start(id);
   this.template=RaidArt.templates[id];this.bossAssets=this.template.boss;this.id=id;
   const urls=new Set([this.template.background,this.bossAssets.transition.src]);
   for(const pack of [...Object.values(this.bossAssets.phases),...Object.values(this.template.crew||{}),jessie])
@@ -121,17 +115,26 @@ class RaidScene{
    this.fx.burst(guard?'parry':miss?'miss':'hit',x,y,this.clock,hit.amount?'−'+hit.amount:miss?'↷':'PARRY',false);
    if(hit.actor==='boss'&&!miss)this.fx.bossImpact(x,y,this.clock,{phase:this.state.phase,empowered:!!hit.bonus_pct,parry:guard});
    this.reactions[id]={mode:guard?'guard':miss?'idle':'hurt',at:this.clock};
-   if(!miss)this.sound(guard?'parry':hit.actor==='jessie'?'shot':hit.actor==='boss'&&this.id==='vareth'?'impact':'axe');
+   const weapon={garrick:'garrick-hit',zoe:'zoe-hit',jessie:'shot'}[hit.actor];
+   if(!miss)this.sound(guard?'parry':weapon||(hit.actor==='boss'&&this.id==='vareth'?'impact':'axe'));
   }
  }
  advance(dt){
   this.clock+=dt;const e=this.current;if(!e)return;
   e.age+=dt;
+  // Keep the windup on the animation clock, including counters and fast playback.
+  if(e.attack&&!e.windup&&(e.actor==='garrick'||e.actor==='zoe')){
+   const heavy=e.actor==='garrick';
+   if(e.age>=(heavy?850:920)){
+    e.windup=true;
+    this.sound(heavy?'garrick-swing':'zoe-throw',Math.min(1.6,Math.sqrt(this.speed)));
+   }
+  }
   if(!e.sounded&&e.release!==undefined&&e.age>=e.release){
    e.sounded=true;
    if(e.attack_kind==='bombardment')this.sound('fleet');
    else if(this.id==='vareth'&&e.actor==='boss')this.sound(e.attack_kind==='ashen-breath'?'breath':'fire');
-   else if(this.id==='eirwen'&&e.actor==='boss')EirwenFX.chime({enabled:this.fx.sound,context:this.fx.audio,voices:this.tones??=new Set(),level:.35},e);
+   else if(this.id==='eirwen'&&e.actor==='boss')EirwenFX.chime(this.mixer,e);
   }
   while(e.beat<e.beats.length&&e.age>=e.beats[e.beat].at){
    const hit=e.beats[e.beat++];this.state=structuredClone(this.state);

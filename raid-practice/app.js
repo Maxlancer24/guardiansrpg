@@ -51,7 +51,11 @@ $('main').innerHTML=`
 <section hidden id="loading"><h1></h1><p role="status"></p><progress max="1" value="0"></progress><br><button class="leave">${back}</button></section>
 <section hidden id="battle">
  <header><button class="leave">‹ ${back}</button><strong id="round"></strong>
- <div><button id="sound"></button><button id="speed" aria-label="${t('Velocidad','Speed')}">2×</button></div></header>
+ <div><button id="sound" aria-expanded="false" aria-controls="mix">♫ ${t('Sonido','Audio')}</button><button id="speed" aria-label="${t('Velocidad','Speed')}">2×</button></div></header>
+ <div id="mix" hidden>
+  <label>${t('Música','Music')} <input id="music" type="range" min="0" max="100"><output for="music"></output></label>
+  <label>${t('Efectos','Effects')} <input id="effects" type="range" min="0" max="100"><output for="effects"></output></label>
+ </div>
  <div class="board"><div class="left">
  <div id="boss"></div>
  <div class="stage"><canvas></canvas><div id="caption"></div></div>
@@ -95,7 +99,7 @@ async function start(id){
   reset(id);
  }catch(error){
   if(token!==serial)return;
-  console.error(error);show('loading');$('#loading p').textContent=t('No se pudo cargar la arena. Vuelve a elegir el jefe para reintentar.','Arena unavailable. Select the boss again to retry.');
+  scene.stop();console.error(error);show('loading');$('#loading p').textContent=t('No se pudo cargar la arena. Vuelve a elegir el jefe para reintentar.','Arena unavailable. Select the boss again to retry.');
  }
 }
 function reset(id){
@@ -154,6 +158,7 @@ function finish(s){
  $('#history ol').innerHTML=log.map(line=>'<li>'+line+'</li>').join('');
  $('#history').hidden=!log.length;
  if(ended){
+  scene.mixer.stop();
   const won=s.winner==='heroes';
   $('#end h2').textContent=won?t('¡Victoria!','Victory!'):t('Derrota','Defeat');
   $('#end p').textContent=(won?game.boss.name+t(' cayó.',' fell.'):t('Tu equipo cayó. Prueba los consejos y cura a tus aliados antes de los golpes fuertes.','Your party fell. Try the tips and heal your teammates before heavy hits.'))+' · '+round+' '+s.round;
@@ -205,13 +210,21 @@ $('#confirm').onclick=()=>{
  if($('canvas').getBoundingClientRect().top<0)$('header').scrollIntoView();
 };
 $('#skip').onclick=()=>scene.skip();
-$('#again').onclick=()=>reset(game.id);
+$('#again').onclick=()=>{scene.mixer.start(game.id);reset(game.id)};
 $('#speed').onclick=e=>{scene.speed=scene.speed===4?1:scene.speed*2;e.currentTarget.textContent=scene.speed+'×'};
-function sound(){ $('#sound').textContent=t('Sonido','Sound')+' '+(scene.fx.sound?'✓':'×') }
-sound();
-$('#sound').onclick=async()=>{scene.quiet();await scene.fx.enableAudio(!scene.fx.sound);sound()};
-$('#help').onclick=()=>{scene.paused=true;scene.quiet();$('dialog').showModal()};
-$('dialog').onclose=()=>scene.paused=false;
+const mixer=scene.mixer;
+for(const [key,level] of [['music',mixer.music],['effects',mixer.level]]){
+ const slider=$('#'+key),out=slider.nextElementSibling;
+ slider.value=Math.round(level*100);out.value=slider.value+'%';
+ slider.oninput=()=>{out.value=slider.value+'%';mixer.adjust(key,Number(slider.value)/100)};
+}
+$('#sound').onclick=()=>{
+ $('#mix').hidden=!$('#mix').hidden;
+ $('#sound').setAttribute('aria-expanded',String(!$('#mix').hidden));
+ mixer.unlock();mixer.sync();
+};
+$('#help').onclick=()=>{scene.paused=mixer.paused=true;mixer.sync();$('dialog').showModal()};
+$('dialog').onclose=()=>{scene.paused=mixer.paused=false;mixer.sync()};
 document.querySelectorAll('.card').forEach(btn=>btn.onclick=()=>start(btn.dataset.id));
 document.querySelectorAll('.leave').forEach(btn=>btn.onclick=()=>{serial++;scene.stop();show('choose')});
 })();

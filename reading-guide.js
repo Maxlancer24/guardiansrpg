@@ -43,9 +43,9 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     hero.querySelector('.ed-hero-copy > p:not(.ed-label)').textContent = L('Join Jessie, Zoe and Garrick to defend Valestia. Try your first battle here, without an account.', 'Defiende Valestia junto a Jessie, Zoe y Garrick. Prueba tu primera batalla aquí, sin crear una cuenta.');
     hero.querySelector('.ed-actions').innerHTML = `<a class="ed-button" href="${url('combat-guide','#combat-visual')}">${L('Learn to fight','Aprender a combatir')}</a><a class="ed-button ed-button-ghost" href="${url('start')}">${L('Start in Discord','Empezar en Discord')}</a>`;
     hero.querySelector('small').remove();
-    hero.querySelector('h1').insertAdjacentHTML('afterend', `<a class="film-link" id="trailer" href="/assets/guardians-trailer.mp4" aria-haspopup="dialog">
+    hero.querySelector('h1').insertAdjacentHTML('afterend', `<a class="film-link" id="trailer" href="/assets/guardians-trailer.mp4?v=extended99" aria-haspopup="dialog">
       <span class="film-shot"><img src="/assets/trailer-bridge.webp" width="1000" height="562" alt=""><span aria-hidden="true"></span></span>
-      <span class="film-title">${L('Watch the trailer','Ver tráiler')}</span><time datetime="PT54S">0:54</time>
+      <span class="film-title">${L('Watch the extended trailer','Ver tráiler extendido')}</span><time datetime="PT1M39S">1:39</time>
     </a>`);
     hero.querySelector('.ed-hero-bottom').remove();
     const quick = find('.qd-home');
@@ -75,14 +75,14 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     dialog.className = 'film-player';
     dialog.setAttribute('aria-labelledby', 'film-heading');
     const source = matchMedia('(max-width: 940px), (max-height: 470px)').matches || navigator.connection?.saveData
-      ? '/assets/guardians-trailer-720.mp4' : trigger.href;
+      ? '/assets/guardians-trailer-720.mp4?v=extended99' : trigger.href;
     dialog.innerHTML = `<div class="film-bar">
-      <h2 id="film-heading">The Guardians <span>· ${L('Official trailer','Tráiler oficial')}</span></h2>
+      <h2 id="film-heading">The Guardians <span>· ${L('Extended trailer','Tráiler extendido')}</span></h2>
       <button type="button" autofocus aria-label="${L('Close trailer','Cerrar tráiler')}">×</button>
       </div>
       <video controls playsinline preload="none" poster="/assets/trailer-bridge.webp" aria-labelledby="film-heading">
-        <track kind="captions" src="/assets/guardians-trailer-${L('en','es')}.vtt" srclang="${L('en','es')}" label="${L('English','Español')}">
-        <track kind="captions" src="/assets/guardians-trailer-${L('es','en')}.vtt" srclang="${L('es','en')}" label="${L('Español','English')}">
+        <track kind="captions" src="/assets/guardians-trailer-${L('en','es')}.vtt?v=extended99" srclang="${L('en','es')}" label="${L('English','Español')}">
+        <track kind="captions" src="/assets/guardians-trailer-${L('es','en')}.vtt?v=extended99" srclang="${L('es','en')}" label="${L('Español','English')}">
       </video>
       <div class="film-bar film-actions">
         <a href="${source}" target="_blank" rel="noopener">${L('Open video','Abrir video')} ↗</a>
