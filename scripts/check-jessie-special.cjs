@@ -21,6 +21,10 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
     const draw = CanvasRenderingContext2D.prototype.drawImage;
     window.cells = [];
     CanvasRenderingContext2D.prototype.drawImage = function(image,...args) {
+      if(this.canvas===document.querySelector('canvas') && image.src &&
+        /(-background\.jpg|black-lotus-arena\.png)$/.test(image.src)) {
+        window.lastArena=image;
+      }
       if(image.src?.includes('/jessie-two-bullets/') && args.length===8) {
         cells.push([new URL(image.src).pathname.split('/').pop(),args[0],args[1]]);
       }
@@ -39,6 +43,7 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
   await page.waitForFunction(() => window.tick && snapshot().ready);
   await page.evaluate(lethal => {
     step(1);
+    window.battleBackdrop=window.lastArena;
     if(lethal) {
       // Arrange low HP before resolution. Keep the actual strike and target rules.
       const resolve = DuelRules.Battle.prototype.resolve;
@@ -66,12 +71,24 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
     return result;
   };
   const lastCel=()=>page.evaluate(()=>cells.at(-1));
+  const checkArena=async f=>{
+    await page.evaluate(()=>{window.lastArena=null});
+    const state=await advance(f);
+    assert.ok(await page.evaluate(()=>{
+      const outer=document.querySelector('.jessie-active :is(.scene-world,.arena)');
+      return outer && !!battleBackdrop && lastArena===battleBackdrop &&
+        getComputedStyle(outer).backgroundImage.includes(battleBackdrop.src);
+    }),'battle background at frame '+f);
+    return state;
+  };
+  await checkArena(12);
+  await checkArena(80);
   await advance(115);
   assert.deepEqual(await lastCel(),['shot.webp',842,6]);
   await advance(126);
   assert.deepEqual(await lastCel(),['shot.webp',6,476]);
   const before=await advance(151);
-  const first=await advance(157);
+  const first=await checkArena(157);
   const last=await advance(169);
   const a=team?3:1,b=team?2:1;
   const hp=(state,id)=>state.display.actors[id].hp;
@@ -88,7 +105,8 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
     }else assert.ok(hp(last,b)<hp(first,b));
   }
   assert.equal(last.display.actors[actor].focus,false);
-  assert.equal((await advance(206)).display.actors[actor].focus,true);
+  assert.equal((await checkArena(206)).display.actors[actor].focus,true);
+  await checkArena(245);
   assert.equal((await advance(265)).event,'cinematic');
   assert.deepEqual(await lastCel(),['detail.webp',842,476]);
   assert.notEqual((await advance(269)).event,'cinematic');

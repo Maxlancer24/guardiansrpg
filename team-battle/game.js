@@ -31,8 +31,9 @@
  const clone=x=>JSON.parse(JSON.stringify(x));
  function log(s){const li=document.createElement('li');li.textContent=s;$('log').append(li);while($('log').children.length>100)$('log').firstElementChild.remove();$('log').scrollTop=$('log').scrollHeight;}
  function status(s){$('status').textContent=s;}
+ function battleArena(){return imgs.arena}
  const jessieScene = window.createJessieScene({
-  ctx, tr,
+  ctx, tr, battleArena,
   sprite(id,mode,frame) {
     const key=mode==='charge'?'wa3':mode==='hurt'?'whurt':'wi'+frame;
     const image=paletteImage(key,id);
@@ -288,7 +289,7 @@ function projectile(ps){
  let viewHeight=650,worldOffset=0,worldScale=1;
  function render(){if(jessieScene.draw(t,paused))return;const rect=canvas.getBoundingClientRect?.()||{width:1280,height:650};viewHeight=Math.round(1280*Math.max(1,rect.height)/Math.max(1,rect.width));worldScale=Math.min(1,viewHeight/650);worldOffset=(viewHeight-650*worldScale)/2;
  if(canvas.width!==1280)canvas.width=1280;if(canvas.height!==viewHeight)canvas.height=viewHeight;
- ctx.clearRect(0,0,1280,viewHeight);const bg=imgs.arena,s=Math.max(1280/bg.width,viewHeight/bg.height);ctx.drawImage(bg,(1280-bg.width*s)/2,(viewHeight-bg.height*s)/2,bg.width*s,bg.height*s);ctx.fillStyle='rgba(3,12,14,.2)';ctx.fillRect(0,0,1280,viewHeight);
+ ctx.clearRect(0,0,1280,viewHeight);const bg=battleArena(),s=Math.max(1280/bg.width,viewHeight/bg.height);ctx.drawImage(bg,(1280-bg.width*s)/2,(viewHeight-bg.height*s)/2,bg.width*s,bg.height*s);ctx.fillStyle='rgba(3,12,14,.2)';ctx.fillRect(0,0,1280,viewHeight);
  ctx.save();ctx.translate(640*(1-worldScale),worldOffset);ctx.scale(worldScale,worldScale);
   const ps=positions();specialBackdrop(ps);if(current?.type==='zoe-special'&&$('effects').checked){ctx.fillStyle='rgba(2,9,18,'+(.65*ease(t/300)*(1-ease((t-3700)/600)))+')';ctx.fillRect(-640*(1-worldScale)/worldScale,-worldOffset/worldScale,1280/worldScale,viewHeight/worldScale);glow(ps[current.actor],'rgba(116,249,209,',.25)}[0,1,2,3].sort((a,b)=>(ps[a].groundY??ps[a].y)-(ps[b].groundY??ps[b].y)).forEach(id=>{const p=ps[id],lift=p.lift||0;ctx.fillStyle='rgba(0,8,6,'+(.35-lift*.002)+')';ctx.beginPath();ctx.ellipse(p.x,p.groundY??p.y,49-lift*.25,8-lift*.04,0,0,7);ctx.fill();pose(id,p);txt(names[id],p.x,(p.groundY??p.y)+25,16,id===2?'#b9e0ff':id===3?'#ffd1af':'#f5e5bd');});effects(ps);projectile(ps);
   if($('effects').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<18;i++){ctx.fillStyle='rgba(195,237,152,'+(.2+.3*Math.sin(clock*.001+i)**2)+')';ctx.beginPath();ctx.arc(50+(i*79)%1200+Math.sin(clock*.0004+i)*12,110+(i*43)%380,1.4,0,7);ctx.fill();}

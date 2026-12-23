@@ -1,7 +1,7 @@
 /* Two problems. Two bullets. Native battle renderer, adapted from the original
    Jessie v2 artwork and 30 fps choreography. The battle owns time and damage. */
 'use strict';
-window.createJessieScene = function ({ctx, tr, sprite, skip}) {
+window.createJessieScene = function ({ctx, tr, battleArena, sprite, skip}) {
 const poses = {
   wide: ["r1","r1","r1","r2","r2","r2","r3","r3","r3","r3","r3","r3","r3","r3","r3","r4","r4","r4","r5","r5","r5","r5","r5","r5"],
   jump: ["a0","a1","r0","a2","a2","a2","a3","a3","a4","a5","h1","h3","h5","d0","b2","d1","b3","d2","b4","p0","p1","p2","p3","p4","p5","d5","c2","s3","s4","c4","c5"],
@@ -575,11 +575,50 @@ function land(t){
  }
  vign(.56)
 }
+// The last close-up has a painted window behind the pistol. Expose the
+// battle layer there, following the contour in the detail sheet's pixels.
+const portraitBackdrop=new Path2D(`
+ M1260 470 H1672 V940 H1593 L1617 908 L1619 896 L1611 882
+ Q1621 853 1604 840 Q1598 821 1590 819 Q1584 799 1570 799 L1562 790
+ Q1585 756 1562 741 L1552 735 L1556 714 L1543 704 L1552 684 L1545 671
+ L1568 561 L1559 555 L1560 548 Q1548 542 1538 547 L1536 555 L1527 552
+ L1527 562 L1533 572 L1506 688 L1500 694 L1482 761 L1485 776 L1480 781
+ Q1461 779 1461 794 Q1475 783 1489 795 L1493 809 L1483 816 L1483 825
+ L1494 822 L1498 839 Q1485 848 1499 878 L1511 899 L1505 905 L1508 940
+ H1455 Q1456 882 1427 883 L1343 868 Q1354 831 1412 799
+ L1271 794 L1279 777 L1260 754 Z
+ M1543 758 Q1567 741 1570 776 Q1564 754 1540 770 Z
+`);
+// The stray hairs cross blue glass. Keep their fine edges with a small
+// blue-screen matte, cached once for all fights and drawn above the arena.
+function portraitFringe(){
+ if(images.fringe)return images.fringe;
+ const layer=document.createElement('canvas');
+ layer.width=196;layer.height=318;
+ const g=layer.getContext('2d');
+ g.drawImage(images.detail,1256,476,196,318,0,0,196,318);
+ const pixels=g.getImageData(0,0,196,318),data=pixels.data;
+ for(let i=0;i<data.length;i+=4){
+  const blue=data[i+2]-data[i];
+  data[i+3]=255*(1-mix(blue,4,24));
+ }
+ g.putImageData(pixels,0,0);
+ return images.fringe=layer;
+}
 function end(t){
  const f=t-222,p=u(f,0,44);
  const zoom=1.067+.047*p;
  art('detail',3,638,366,zoom);
  const s=1280/824*zoom;
+ space(638,366,s,0,()=>{
+  ctx.translate(-1254,-705);
+  ctx.save();
+  ctx.clip(portraitBackdrop);
+  ctx.drawImage(images.place,784,470,940,470);
+  rect(836,470,836,470,'#04081755');
+  ctx.restore();
+  ctx.drawImage(portraitFringe(),1256,476);
+ });
  for(let i=0;i<4;i++){
   const x=638+(715-418)*s,y=366+(76-235)*s;
   ctx.beginPath();
@@ -640,9 +679,9 @@ reduced.addEventListener('change',prepare);
 function prepare(){
  if(!effects.checked||reduced.matches||loading)return;
  track.src=root+'sound.mp3';
- loading=Promise.all(['atlas','detail','shot','place'].map(async file=>{
+ loading=Promise.all(['atlas','detail','shot'].map(async file=>{
   const im=new Image();
-  im.src=file==='place'?'/assets/quick-duel-20261203/dark_knight_sanctum-background.jpg':root+file+'.webp?v=original';
+  im.src=root+file+'.webp?v=original';
   await im.decode();
   images[file==='atlas'?'jessie':file]=im;
  })).then(()=>{loaded=true}).catch(()=>{loading=null});
@@ -658,6 +697,8 @@ function stop(){
  if(!event)return;
  quiet();event=null;targets.clear();lastFrame=-1;
  stage.classList.remove('jessie-active');
+ stage.style.removeProperty('--jessie-arena');
+ images.place=null;
  skipButton.hidden=true;
 }
 function play(e){
@@ -667,6 +708,9 @@ function play(e){
   return;
  }
 
+ // A replay can choose a different Hunt region without reloading this page.
+ images.place=battleArena();
+ stage.style.setProperty('--jessie-arena','url('+JSON.stringify(images.place.src)+')');
  event=e;
  e.duration=267*1000/30;
  e.beats=e.hits.map((h,i)=>({...h,at:(154+11*i)*1000/30}));

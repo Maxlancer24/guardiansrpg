@@ -56,8 +56,9 @@ async function start(id){
   $('selection-status').textContent=tr('No se pudo cargar el combate. Elige un personaje para reintentar.','Could not load the battle. Choose a hero to retry.');
  }finally{loading=false}
 }
+function battleArena(){return imgs['hunt-'+enemy.id+'-arena']}
 const jessieScene = window.createJessieScene({
-  ctx, tr,
+  ctx, tr, battleArena,
   sprite(id,mode,frame) {
     const attack=mode==='charge',pack=attack?enemy.attack:enemy.idle;
     const [w,h]=pack.cell;
@@ -312,7 +313,7 @@ function frameCamera(){
  return {h,zoom,x,y,ground};
 }
 function render(){if(jessieScene.draw(t,paused))return;if(!display)return;const camera=frameCamera();ctx.clearRect(0,0,1280,camera.h);
- const bg=imgs['hunt-'+enemy.id+'-arena'],scale=Math.max(1280/bg.width,camera.h/bg.height);
+ const bg=battleArena(),scale=Math.max(1280/bg.width,camera.h/bg.height);
  const by=Math.max(camera.h-bg.height*scale,Math.min(0,camera.ground-bg.height*.70*scale));
  ctx.drawImage(bg,(1280-bg.width*scale)/2,by,bg.width*scale,bg.height*scale);
  ctx.fillStyle='#03100c33';ctx.fillRect(0,0,1280,camera.h);

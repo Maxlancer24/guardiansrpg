@@ -8,7 +8,7 @@
 /* Keep the original widescreen composition at every aspect ratio. */
 #battle-stage.jessie-active .scene-world,
 .jessie-active .arena {
-  background:linear-gradient(#040817df,#040817f5),url('/assets/quick-duel-20261203/dark_knight_sanctum-background.jpg') center/cover;
+  background:linear-gradient(#040817df,#040817f5),var(--jessie-arena,none) center/cover;
 }
 #battle-stage.jessie-active .scene-world canvas {
   box-sizing:border-box;
