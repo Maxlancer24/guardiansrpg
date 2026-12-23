@@ -15,7 +15,28 @@ function createServer() {
       if(/^\/(es\/)?(mastery|raids|player-portal|combat-guide|badges)\/$/.test(pathname))file=path.join(root,pathname.startsWith('/es/')?'es/index.html':'index.html');
       else {res.writeHead(404).end('Not found');return;}
     }
-    res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
+    const ext=path.extname(file);
+    const headers={'Content-Type':mime[ext]||'application/octet-stream','Cache-Control':'no-store'};
+    if(ext==='.vtt') headers['Content-Type']='text/vtt; charset=utf-8';
+    if(ext==='.mp4'){
+      const size=fs.statSync(file).size;
+      headers['Content-Type']='video/mp4';
+      headers['Accept-Ranges']='bytes';
+      headers['Content-Length']=size;
+      const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+      if(range){
+        const start=Number(range[1]), end=Math.min(Number(range[2]||size-1),size-1);
+        if(start>end){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}
+        headers['Content-Length']=end-start+1;
+        headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+        res.writeHead(206,headers);
+        const stream=fs.createReadStream(file,{start,end});
+        res.on('close',()=>stream.destroy());
+        stream.pipe(res);
+        return;
+      }
+    }
+    res.writeHead(200,headers);
     fs.createReadStream(file).pipe(res);
   });
 }

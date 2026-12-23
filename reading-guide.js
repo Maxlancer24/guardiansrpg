@@ -37,22 +37,97 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     const hero = find('.ed-hero');
     hero.querySelector('.ed-label').textContent = L('A turn-based fantasy RPG','Un RPG de fantasía por turnos');
     hero.querySelector('.ed-hero-subtitle').remove();
-    hero.querySelector('.ed-hero-copy > p:not(.ed-label)').textContent = L('Explore Valestia as a Guardian. Each round, choose whether to attack, parry or rest. Try your first fight right here.', 'Recorre Valestia como un Guardián. En cada ronda eliges si atacar, bloquear o descansar. Puedes probar tu primera pelea aquí mismo.');
+    hero.querySelector('.ed-hero-copy > p:not(.ed-label)').textContent = L('Join Jessie, Zoe and Garrick to defend Valestia. Try your first battle here, without an account.', 'Defiende Valestia junto a Jessie, Zoe y Garrick. Prueba tu primera batalla aquí, sin crear una cuenta.');
     hero.querySelector('.ed-actions').innerHTML = `<a class="ed-button" href="${url('combat-guide','#combat-visual')}">${L('Learn to fight','Aprender a combatir')}</a><a class="ed-button ed-button-ghost" href="${url('start')}">${L('Start in Discord','Empezar en Discord')}</a>`;
-    hero.querySelector('small').textContent = L('Practice in your browser. No account needed.','Practica desde el navegador, sin cuenta.');
+    hero.querySelector('small').outerHTML = `<a class="film-link" id="trailer" href="/assets/guardians-trailer.mp4" aria-haspopup="dialog">
+      <span class="film-shot"><img src="/assets/trailer-bridge.webp" width="1000" height="562" alt=""><span aria-hidden="true"></span></span>
+      <span class="film-title">${L('Watch the trailer','Ver tráiler')}<time datetime="PT54S">0:54</time></span>
+    </a>`;
     hero.querySelector('.ed-hero-bottom').remove();
     const quick = find('.qd-home');
     quick.querySelector('.ed-label').remove();
-    quick.querySelector('h2').textContent = L('Choose a hero for a quick fight','Elige un héroe para una pelea rápida');
-    quick.querySelector('.qd-heading div + div p').textContent = L('Fight a random Hunt enemy. Each hero has a different special move.','Enfréntate a un enemigo aleatorio de Hunt. Cada protagonista tiene su propio ataque especial.');
-    quick.querySelector('.qd-heading div + div span').textContent = L('Free demo · No account needed','Demo gratuita · Sin cuenta');
+    quick.querySelector('h2').textContent = L('Choose your hero','Elige a tu héroe');
+    quick.querySelector('.qd-heading div + div p').textContent = L('Try a quick battle against a random Hunt enemy. Each hero has a different special move.', 'Juega una partida rápida contra un enemigo aleatorio de Hunt. Cada héroe tiene un ataque especial distinto.');
+    quick.querySelector('.qd-heading div + div span').remove();
     quick.querySelector('.qd-foot').remove();
     const world = find('.ed-world');
-    world.querySelector('.ed-world-copy').innerHTML = `<h2>${L('Explore Valestia','Explora Valestia')}</h2><p>${L('Find Greywood on the map, meet your companions or choose a boss to face with your party.','Busca Greywood en el mapa, conoce a tus compañeros o elige un jefe para enfrentar en grupo.')}</p><div class="read-links">${link('valestia','World map','Mapa del mundo')}${link('characters','Story characters','Protagonistas')}${link('raids','Raid bosses','Jefes de raid')}</div>`;
+    world.querySelector('figure').innerHTML = '<img loading="lazy" src="/assets/trailer-campfire.webp" alt="" width="920" height="518">';
+    world.querySelector('.ed-world-copy').innerHTML = `<h2>${L('Explore Valestia','Explora Valestia')}</h2>
+      <div class="world-routes">
+        ${link('characters','Meet your companions','Conoce a tus compañeros')}
+        ${link('valestia','Explore the world map','Recorre el mapa del mundo')}
+        ${link('raids','Prepare for a raid','Prepara una raid')}
+      </div>`;
     const footer = find('.ed-footer');
     footer.querySelector('small')?.remove();
     return [hero,quick,world,footer].map(node => node.outerHTML).join('');
   };
+
+  function openTrailer(trigger, autoplay) {
+    if (document.querySelector('.film-player[open]')) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'film-player';
+    dialog.setAttribute('aria-labelledby', 'film-heading');
+    const source = matchMedia('(max-width: 940px), (max-height: 470px)').matches || navigator.connection?.saveData
+      ? '/assets/guardians-trailer-720.mp4' : trigger.href;
+    dialog.innerHTML = `<div class="film-bar">
+      <h2 id="film-heading">The Guardians <span>· ${L('Official trailer','Tráiler oficial')}</span></h2>
+      <button type="button" autofocus aria-label="${L('Close trailer','Cerrar tráiler')}">×</button>
+      </div>
+      <video controls playsinline preload="none" poster="/assets/trailer-bridge.webp" aria-labelledby="film-heading">
+        <track kind="captions" src="/assets/guardians-trailer-${L('en','es')}.vtt" srclang="${L('en','es')}" label="${L('English','Español')}">
+        <track kind="captions" src="/assets/guardians-trailer-${L('es','en')}.vtt" srclang="${L('es','en')}" label="${L('Español','English')}">
+      </video>
+      <div class="film-bar film-actions">
+        <a href="${source}" target="_blank" rel="noopener">${L('Open video','Abrir video')} ↗</a>
+        <a href="#quick-battles">${L('Play a quick battle','Jugar una partida rápida')} →</a>
+      </div>`;
+    const video = dialog.querySelector('video');
+    const close = () => {
+      video.pause();
+      dialog.close();
+      dialog.remove();
+      if (location.hash === '#trailer') history.replaceState(history.state, '', location.pathname + location.search);
+      window.removeEventListener('popstate', close);
+      window.removeEventListener('pagehide', close);
+      if (document.querySelector('#pg-home.is-on')) {
+        window.GuardiansHeroMotion?.route('home', L);
+        trigger.focus({preventScroll:true});
+      }
+    };
+    dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    dialog.querySelector('button').onclick = close;
+    dialog.querySelector('a[href="#quick-battles"]').onclick = close;
+    dialog.onclick = event => { if (event.target === dialog) close(); };
+    window.addEventListener('popstate', close);
+    window.addEventListener('pagehide', close);
+    video.addEventListener('error', () => {
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.textContent = L('Playback failed. Try opening the video directly.', 'Falló la reproducción. Prueba a abrir el video directamente.');
+      video.replaceWith(message);
+    }, {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+    window.GuardiansHeroMotion?.route('trailer', L);
+    video.src = source;
+    if (autoplay) video.play().catch(() => { /* Native controls allow a manual start. */ });
+  }
+
+  if (window.HTMLDialogElement?.prototype.showModal) {
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('.film-link');
+      if (!trigger || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openTrailer(trigger, true);
+    });
+    const openSharedTrailer = () => {
+      const trigger = document.querySelector('#pg-home.is-on .film-link');
+      if (trigger && location.hash === '#trailer') openTrailer(trigger, false);
+    };
+    window.addEventListener('DOMContentLoaded', openSharedTrailer);
+    window.addEventListener('hashchange', openSharedTrailer);
+  }
 
   PAGES.start.h = () => `<ol class="read-steps">
     <li><h2>${L('Create your profile in Discord','Crea tu perfil en Discord')}</h2><p>${L('Join the server and find the GameHub panel. Press <strong>Valestia RPG</strong>. On your first visit, the game creates your profile and asks you to choose a starting style.','Entra al servidor y busca el panel GameHub. Pulsa <strong>Valestia RPG</strong>. La primera vez, el juego crea tu perfil y te pide que elijas un estilo inicial.')}</p><a href="https://discord.gg/chainers">${L('Join the Discord server','Entrar al servidor de Discord')}</a></li>
@@ -142,6 +217,25 @@ window.GuardiansReadingIndex = function (page, L) {
   page.dataset.readingReady = 'true';
   const header = page.querySelector('.ph');
   if (!header) return;
+  const current = document.querySelector('#nav a[data-p="' + page.id.slice(3) + '"]');
+  const foot = page.querySelector(':scope > .foot');
+  if (current && foot) {
+    const nav = document.createElement('nav');
+    nav.className = 'read-neighbors';
+    nav.setAttribute('aria-label', L('More in this section','Más de esta sección'));
+    const top = document.createElement('a');
+    top.href = '#main';
+    top.textContent = L('Back to top ↑','Volver arriba ↑');
+    nav.append(top);
+    const next = current.nextElementSibling || current.parentElement.firstElementChild;
+    if (next !== current && next.dataset.p !== 'home') {
+      const more = document.createElement('a');
+      more.href = L('/', '/es/') + next.dataset.p + '/';
+      more.textContent = next.textContent.replace(/\d+$/, '').trim() + ' →';
+      nav.append(more);
+    }
+    foot.prepend(nav);
+  }
   const moveFirst = nodes => header.after(...nodes.filter(Boolean));
   if (page.id === 'pg-player-portal') {
     const steps = page.querySelector('.ed-checklist');
