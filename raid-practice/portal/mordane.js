@@ -162,7 +162,7 @@ function deckWave(x,y,age){
    if(reduced.matches)return;
    if(scene.state.phase===2&&scene.state.units.find(u=>u.id==='boss').hp>0)ghostTide(ps.boss.x,ps.boss.y,scene.clock,.65);
    if(e?.type==='transform'){deckWave(ps.boss.x,ps.boss.y,e.age-900);surge(ps.boss.x,ps.boss.y-140,e.age-1250,bloodwake?'#ff766f':'#a8fff1',42,210);return;}
-   if(e?.type!=='attack'||!ps[e.target])return;
+   if(!e?.attack||!ps[e.target])return;
    const target=ps[e.target],tx=target.x,ty=target.y-112;
    if(e.attack_kind!=='bombardment'){
     if(e.actor==='boss'||scene.template.crew[e.actor])slash(tx,ty,e.age-e.impact,e.actor==='boss',scene.state.phase===2);

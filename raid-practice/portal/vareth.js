@@ -115,7 +115,7 @@ function draw(c,scene,ps,boss){
   c.strokeStyle='#10151b';c.lineWidth=4;
   c.strokeText(label,p.x,p.y-scene.heroSize()-30,210);c.fillText(label,p.x,p.y-scene.heroSize()-30,210);c.restore();
  }
- const e=scene.current;if(e?.type!=='attack'||e.actor!=='boss'||!ps[e.target])return;
+ const e=scene.current;if(!e?.attack||e.actor!=='boss'||!ps[e.target])return;
  const special=e.attack_kind==='ashen-breath',p=scene.pack('boss',special?'attack2':'attack'),s=scene.bossSize()/410;
  const mouth=mouthAt(p,e.age),launch=mouthAt(p,e.release??800),origin=special||e.age<(e.release??800)?mouth:launch,start={x:ps.boss.x+(origin[0]-p.anchor[0])*s,y:ps.boss.y+(origin[1]-p.anchor[1])*s},target={x:ps[e.target].x,y:ps[e.target].y-140};
  const age=e.age,release=e.release??800,impact=e.impact,white=scene.state.phase===2,color=white?'#fff0b9':'#ff962c';

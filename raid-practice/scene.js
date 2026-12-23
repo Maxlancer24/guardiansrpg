@@ -116,7 +116,7 @@ class RaidScene{
    if(hit.actor==='boss'&&!miss)this.fx.bossImpact(x,y,this.clock,{phase:this.state.phase,empowered:!!hit.bonus_pct,parry:guard});
    this.reactions[id]={mode:guard?'guard':miss?'idle':'hurt',at:this.clock};
    const weapon={garrick:'garrick-hit',zoe:'zoe-hit',jessie:'shot'}[hit.actor];
-   if(!miss)this.sound(guard?'parry':weapon||(hit.actor==='boss'&&this.id==='vareth'?'impact':'axe'));
+   if(weapon&&!miss)this.sound(guard?'parry':weapon);
   }
  }
  advance(dt){
@@ -130,12 +130,7 @@ class RaidScene{
     this.sound(heavy?'garrick-swing':'zoe-throw',Math.min(1.6,Math.sqrt(this.speed)));
    }
   }
-  if(!e.sounded&&e.release!==undefined&&e.age>=e.release){
-   e.sounded=true;
-   if(e.attack_kind==='bombardment')this.sound('fleet');
-   else if(this.id==='vareth'&&e.actor==='boss')this.sound(e.attack_kind==='ashen-breath'?'breath':'fire');
-   else if(this.id==='eirwen'&&e.actor==='boss')EirwenFX.chime(this.mixer,e);
-  }
+  if(e.target)this.mixer.attack(e,this.state.phase,this.speed,this.home[e.target].x/this.canvas.width-.5);
   while(e.beat<e.beats.length&&e.age>=e.beats[e.beat].at){
    const hit=e.beats[e.beat++];this.state=structuredClone(this.state);
    this.state.units.find(a=>a.id===hit.target).hp=hit.hp_after;
