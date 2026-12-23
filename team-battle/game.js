@@ -32,16 +32,9 @@
  function log(s){const li=document.createElement('li');li.textContent=s;$('log').append(li);while($('log').children.length>100)$('log').firstElementChild.remove();$('log').scrollTop=$('log').scrollHeight;}
  function status(s){$('status').textContent=s;}
  const jessieScene = window.createJessieScene({
-  tr,
-  nameOf: id => names[id],
-  showState(state) {
-    for (const actor of state.actors) {
-      if (actor.hp <= 0 && display.actors[actor.id].hp > 0) deadAt[actor.id] = clock;
-    }
-    display = clone(state);
-    ui();
-  },
-  commit
+  ctx, tr, pose, homes, nameOf: id => names[id],
+  aimPoint: () => ({x:0,y:113}),
+  skip() { jessieScene.stop(); commit(); }
 });
 function reset(){jessieScene.stop();window.DemoAnalytics?.reset();serial++;stopSounds();battle=new TeamRules.Battle(Math.random,team);finishedAt=null;activeAlly=0;guardStarted={};team.forEach((k,i)=>{names[i]=shortNames[i]=k[0].toUpperCase()+k.slice(1)});$('team-heading').textContent=names.slice(0,2).join(' + ');display=battle.snapshot();queue=[];current=null;result=null;t=0;clock=0;labels=[];bursts=[];struck={};deadAt={};variant=0;ready=true;selected={};enemyPlans=battle.intents();$('log').replaceChildren();$('result').hidden=true;ui();}
  let activeAlly=0,guardStarted={};
@@ -78,9 +71,7 @@ function reset(){jessieScene.stop();window.DemoAnalytics?.reset();serial++;stopS
   }else out.push(e);}return out;}
  function sceneTime(){return current?.type==='cinematic'?(t<80?t:t<1660?80+(t-80)/2:t-790):t;}
  function eventDuration(e){return e.type==='zoe-special'?4350:e.type==='protection'?2900:e.type==='cinematic'?5090:['attack','counter'].includes(e.type)?actorKey(e.actor)==='zoe'?1900:actorKey(e.actor)==='jessie'?(e.type==='counter'?1400:3150):actorKey(e.actor)==='garrick'?2300:2100:['rest','rest-start'].includes(e.type)?1250:e.type==='round-end'?350:750;}
- function impacts(e){if(e.type==='zoe-special')return e.hits.map(h=>({...h,at:3520}));if(e.type==='cinematic'){
-  const beats=[];e.hits.forEach((h,i)=>{const n=Math.floor(h.amount/2);beats.push({at:2240+i*650,target:h.target,amount:n,outcome:h.outcome});beats.push({at:4140,target:h.target,amount:h.amount-n,outcome:h.outcome});});return beats.sort((a,b)=>a.at-b.at);
- }if(!['attack','counter'].includes(e.type))return [];
+ function impacts(e){if(e.type==='zoe-special')return e.hits.map(h=>({...h,at:3520}));if(e.type==='cinematic')return e.hits.map((h,i)=>({...h,at:2240+i*650}));if(!['attack','counter'].includes(e.type))return [];
  if(actorKey(e.actor)==='jessie'&&e.type==='attack'){const n=Math.floor(e.amount/2);return [{at:1980,target:e.target,amount:n,outcome:e.outcome},{at:2280,target:e.target,amount:e.amount-n,outcome:e.outcome}];}
  return [{at:actorKey(e.actor)==='zoe'?1040:actorKey(e.actor)==='jessie'?505:1120,target:e.target,amount:e.amount,outcome:e.outcome}];}
  function begin(){current=queue.shift();t=0;eventBeat=0;if(!current){display=clone(result.next);ready=!result.finished;enemyPlans=battle.intents();if(result.finished){window.DemoAnalytics?.finish(result.winner);finishedAt=clock;$('result').hidden=false;$('result').textContent=result.winner===0?tr('VICTORIA · ','VICTORY · ')+names.slice(0,2).join(' + '):tr('DERROTA · Puedes probar otra estrategia.','DEFEAT · Try another strategy.');status($('result').textContent);}ui();return;}
@@ -91,7 +82,7 @@ function reset(){jessieScene.stop();window.DemoAnalytics?.reset();serial++;stopS
   const n=current.actor===null?'':names[current.actor];status(n+' · '+(current.type==='protection'?tr('Protege a todo el equipo','Protects the whole team'):['cinematic','zoe-special'].includes(current.type)?skillName(current.actor):current.type==='counter'?tr('Contraataque','Counterattack'):actions[current.type.toUpperCase()]||tr('Resolviendo','Resolving')));ui();
  }
  function submit(){if(selecting||!ready||paused)return;try{window.DemoAnalytics?.start('2v2',team);result=battle.resolve(selected,enemyPlans);guardStarted={};for(const a of display.actors)if(result.plans[a.id]?.action==='DEFEND')guardStarted[a.id]=clock;ready=false;queue=combine(result.events);ui();begin();}catch(e){status(tr('Revisa las acciones y objetivos.','Check actions and targets.'));console.error(e);}}
- function commit(){
+ function commit(){jessieScene.stop();
   const e=current;for(const a of e.state.actors)if(a.hp<=0&&display.actors[a.id].hp>0)deadAt[a.id]=clock;
   display=clone(e.state);if(e.type==='counter')guardStarted[e.actor]=clock;if(e.type==='rest')labels.push({id:e.actor,value:'+'+e.heal,at:clock,color:'#9ff5d4'});
   if(e.type==='attack'||e.type==='counter')log(names[e.actor]+' → '+names[e.target]+' · '+(e.type==='counter'?tr('Contraataque','Counter'):outcomes[e.outcome])+' '+e.amount+(e.protected!==null&&e.protected!==undefined?' · '+tr('Garrick cubre a ','Garrick covers ')+names[e.protected]:'')+(e.lastStand?' · 1 HP':''));
@@ -99,7 +90,20 @@ function reset(){jessieScene.stop();window.DemoAnalytics?.reset();serial++;stopS
   else if(e.type!=='round-end')log(names[e.actor]+' · '+({protection:tr('Protección para todo el equipo','Whole-team protection'),guard:'Parry',rest:tr('Recupera vida y Focus','Recovers HP and Focus'),'rest-start':tr('Intenta descansar','Attempts to rest'),interrupted:tr('Descanso interrumpido','Rest interrupted')}[e.type]||e.type));
   ui();begin();
  }
- function beat(b){const a=display.actors[b.target];if(b.amount){a.hp=Math.max(0,a.hp-b.amount);struck[b.target]=clock;if(!a.hp)deadAt[b.target]=clock;}
+ function beat(b){
+  if(current.type==='cinematic'){
+    if(b.amount)struck[b.target]=clock;
+    for(const actor of b.state.actors){
+      if(actor.hp<=0 && display.actors[actor.id].hp>0)deadAt[actor.id]=clock;
+    }
+    display=clone(b.state);
+    if(!b.focus){
+      if(!jessieScene.active)sound('shot');
+      status(names[b.target]+' · '+(b.outcome==='dodge'?tr('Esquiva','Dodge'):'−'+b.amount+' HP'));
+    }else status('Jessie · Focus');
+    ui();return;
+  }
+  const a=display.actors[b.target];if(b.amount){a.hp=Math.max(0,a.hp-b.amount);struck[b.target]=clock;if(!a.hp)deadAt[b.target]=clock;}
   const hit=b.outcome!=='dodge';bursts.push({id:b.target,at:clock,parry:b.outcome==='parry',miss:!hit});
   const lane=labels.filter(l=>l.id===b.target&&clock-l.at<1300).length;
   labels.push({id:b.target,value:b.amount||outcomes[b.outcome]||'',at:clock,lane,color:b.outcome==='parry'?'#a6ffdf':'#ffdf9f'});
@@ -281,6 +285,7 @@ function projectile(ps){
  function render(){const rect=canvas.getBoundingClientRect?.()||{width:1280,height:650};viewHeight=Math.round(1280*Math.max(1,rect.height)/Math.max(1,rect.width));worldScale=Math.min(1,viewHeight/650);worldOffset=(viewHeight-650*worldScale)/2;
  if(canvas.width!==1280)canvas.width=1280;if(canvas.height!==viewHeight)canvas.height=viewHeight;
  ctx.clearRect(0,0,1280,viewHeight);const bg=imgs.arena,s=Math.max(1280/bg.width,viewHeight/bg.height);ctx.drawImage(bg,(1280-bg.width*s)/2,(viewHeight-bg.height*s)/2,bg.width*s,bg.height*s);ctx.fillStyle='rgba(3,12,14,.2)';ctx.fillRect(0,0,1280,viewHeight);
+ if(jessieScene.draw(t,paused,{zoom:worldScale,x:640*(1-worldScale),y:worldOffset}))return;
  ctx.save();ctx.translate(640*(1-worldScale),worldOffset);ctx.scale(worldScale,worldScale);
   const ps=positions();specialBackdrop(ps);if(current?.type==='zoe-special'&&$('effects').checked){ctx.fillStyle='rgba(2,9,18,'+(.65*ease(t/300)*(1-ease((t-3700)/600)))+')';ctx.fillRect(-640*(1-worldScale)/worldScale,-worldOffset/worldScale,1280/worldScale,viewHeight/worldScale);glow(ps[current.actor],'rgba(116,249,209,',.25)}[0,1,2,3].sort((a,b)=>(ps[a].groundY??ps[a].y)-(ps[b].groundY??ps[b].y)).forEach(id=>{const p=ps[id],lift=p.lift||0;ctx.fillStyle='rgba(0,8,6,'+(.35-lift*.002)+')';ctx.beginPath();ctx.ellipse(p.x,p.groundY??p.y,49-lift*.25,8-lift*.04,0,0,7);ctx.fill();pose(id,p);txt(names[id],p.x,(p.groundY??p.y)+25,16,id===2?'#b9e0ff':id===3?'#ffd1af':'#f5e5bd');});effects(ps);projectile(ps);
   if($('effects').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<18;i++){ctx.fillStyle='rgba(195,237,152,'+(.2+.3*Math.sin(clock*.001+i)**2)+')';ctx.beginPath();ctx.arc(50+(i*79)%1200+Math.sin(clock*.0004+i)*12,110+(i*43)%380,1.4,0,7);ctx.fill();}
@@ -289,10 +294,12 @@ function projectile(ps){
   ctx.restore();cutin();
  }
  function tick(now) {
-  const dt = last ? Math.min(now - last, 80) * 1.5 : 0;
+  const dt = last ? Math.min(now - last, 80) * (jessieScene.active ? 1 : 1.5) : 0;
   last = now;
   requestAnimationFrame(tick);
-  if (jessieScene.update(paused || selecting) || selecting) return;
+  if (selecting || document.hidden) return;
+  if (jessieScene.waiting()) return;
+  if (jessieScene.active && !jessieScene.enabled) { commit(); return; }
   if (!paused) {
     clock += dt;
     if (current) {
@@ -327,12 +334,13 @@ function projectile(ps){
   $('team-selection-status').textContent=!loaded?tr('Cargando personajes…','Loading heroes…'):draftTeam.length===2?tr('Equipo listo. Para cambiar un integrante, desmárcalo primero.','Team ready. Deselect a hero first to replace them.'):tr('Elige dos personajes distintos.','Choose two different heroes.');
  }
  function openTeamSelector(){
-  selecting=true;stopSounds();draftTeam=[...team];$('team-selector').hidden=false;$('team-game').hidden=true;$('team-cancel').hidden=!display;selectorUI();
+  selecting=true;jessieScene.quiet();stopSounds();draftTeam=[...team];$('team-selector').hidden=false;$('team-game').hidden=true;$('team-cancel').hidden=!display;selectorUI();
  }
  $('change-team').onclick=openTeamSelector;
  $('team-cancel').onclick=()=>{selecting=false;$('team-selector').hidden=true;$('team-game').hidden=false;last=0};
  $('team-start').onclick=()=>{if(!loaded||draftTeam.length!==2)return;team=[...draftTeam];selecting=false;paused=false;$('team-selector').hidden=true;$('team-game').hidden=false;reset();last=0;$('pause').textContent=tr('Pausar','Pause')};
  selectorUI();
+ jessieScene.prepare();
 
  Promise.all(Object.entries(src).map(([key,path])=>new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>{imgs[key]=im;resolve();};im.onerror=()=>reject(Error(path));im.src=path;}))).then(()=>{loaded=true;reset();selectorUI();$('pause').disabled=false;$('reset').disabled=false;$('pause').textContent=paused?tr('Continuar','Resume'):tr('Pausar','Pause');requestAnimationFrame(tick);}).catch(e=>{status(tr('No se pudo cargar un recurso. Recarga la página.','An asset could not be loaded. Reload the page.'));console.error(e);});
  function canvasPoint(clientX,clientY,r){const scale=Math.min(r.width/1280,r.height/650);return {x:(clientX-r.left-(r.width-1280*scale)/2)/scale,y:(clientY-r.top-(r.height-650*scale)/2)/scale};}
