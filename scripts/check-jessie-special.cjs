@@ -17,6 +17,15 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
     let ms=1000;
     window.step = n => {for(let i=0;i<n;i++) tick(ms+=1000/30)};
     window.snapshot = () => window.duelSnapshot?.() || window.teamBattleSnapshot();
+    // Identify film cells by sheet and crop, independent of screen resolution.
+    const draw = CanvasRenderingContext2D.prototype.drawImage;
+    window.cells = [];
+    CanvasRenderingContext2D.prototype.drawImage = function(image,...args) {
+      if(image.src?.includes('/jessie-two-bullets/') && args.length===8) {
+        cells.push([new URL(image.src).pathname.split('/').pop(),args[0],args[1]]);
+      }
+      return draw.call(this,image,...args);
+    };
   }, dodge);
   await page.goto(base + (team ? '/team-battle/' : '/es/duel/?hero=jessie'));
   if(team) {
@@ -56,6 +65,11 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
     frame=f;
     return result;
   };
+  const lastCel=()=>page.evaluate(()=>cells.at(-1));
+  await advance(115);
+  assert.deepEqual(await lastCel(),['shot.webp',842,6]);
+  await advance(126);
+  assert.deepEqual(await lastCel(),['shot.webp',6,476]);
   const before=await advance(151);
   const first=await advance(157);
   const last=await advance(169);
@@ -75,6 +89,9 @@ async function check(browser, base, {team=false, dodge=false, lethal=false, seco
   }
   assert.equal(last.display.actors[actor].focus,false);
   assert.equal((await advance(206)).display.actors[actor].focus,true);
+  assert.equal((await advance(265)).event,'cinematic');
+  assert.deepEqual(await lastCel(),['detail.webp',842,476]);
+  assert.notEqual((await advance(269)).event,'cinematic');
   const end=await advance(600);
   assert.equal(await page.locator('.jessie-active').count(),0);
   assert.deepEqual(end.display,end.resolved);

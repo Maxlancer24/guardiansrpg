@@ -57,22 +57,13 @@ async function start(id){
  }finally{loading=false}
 }
 const jessieScene = window.createJessieScene({
-  ctx, tr, pose, homes, nameOf: name,
-  aimPoint() {
-    // Measure the visible body of the current Hunt sprite, ignoring empty
-    // atlas padding, low-alpha shadows and the ground offset of flying foes.
-    const {cell:[w,h],anchor:[ax,ay]}=enemy.idle;
-    const buffer=document.createElement('canvas');
-    buffer.width=w;buffer.height=h;
-    const g=buffer.getContext('2d');
-    g.drawImage(imgs['hunt-'+enemy.id+'-idle'],0,0,w,h,0,0,w,h);
-    const data=g.getImageData(0,0,w,h).data;
-    let sx=0,sy=0,count=0;
-    for(let y=0;y<h;y+=3)for(let x=0;x<w;x+=3){
-      if(data[4*(x+y*w)+3]<190)continue;
-      sx+=x;sy+=y;count++;
-    }
-    return count?{x:(sx/count-ax)*.85,y:(ay-sy/count)*.85+(enemy.floating?25:0)}:{x:0,y:115};
+  ctx, tr,
+  sprite(id,mode,frame) {
+    const attack=mode==='charge',pack=attack?enemy.attack:enemy.idle;
+    const [w,h]=pack.cell;
+    const cell=attack?pack.sequence[0][0]:mode==='hurt'?pack.hurtFrame??0:frame%pack.frames;
+    return {image:imgs['hunt-'+enemy.id+(attack?'-attack':'-idle')],
+      rect:[cell*w,0,w,h],float:enemy.floating ? .09 : 0};
   },
   skip() { jessieScene.stop(); commit(); }
 });
@@ -83,6 +74,7 @@ function ui(){
  $('cards').replaceChildren();
  for(const a of display.actors){
   const card=document.createElement('article');card.className='fighter';
+  card.dataset.name=name(a.id);
   const state=a.hp<=0?tr('Caído','Down'):a.guard?tr('Protección','Protection'):a.ultra?'Ultra Focus':a.focus?'Focus':tr('Sin bonificación','No bonus');
   const portrait=a.id===0?heroes[key].portrait:enemy.portrait;
   card.innerHTML='<details><summary><img src="'+portrait+'" alt=""><span>'+name(a.id)+'</span><small>STR · AGI · CON ⌄</small></summary><p>STR '+a.str+' · AGI '+a.agi+' · CON '+a.con+'</p></details><progress max="'+a.max+'" value="'+a.hp+'" aria-label="'+name(a.id)+' HP"></progress><p>'+a.hp+' / '+a.max+' HP <span class="state">'+state+'</span></p>';
@@ -319,12 +311,11 @@ function frameCamera(){
  }
  return {h,zoom,x,y,ground};
 }
-function render(){if(!display)return;const camera=frameCamera();ctx.clearRect(0,0,1280,camera.h);
+function render(){if(jessieScene.draw(t,paused))return;if(!display)return;const camera=frameCamera();ctx.clearRect(0,0,1280,camera.h);
  const bg=imgs['hunt-'+enemy.id+'-arena'],scale=Math.max(1280/bg.width,camera.h/bg.height);
  const by=Math.max(camera.h-bg.height*scale,Math.min(0,camera.ground-bg.height*.70*scale));
  ctx.drawImage(bg,(1280-bg.width*scale)/2,by,bg.width*scale,bg.height*scale);
  ctx.fillStyle='#03100c33';ctx.fillRect(0,0,1280,camera.h);
- if(jessieScene.draw(t,paused,camera))return;
  ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.zoom,camera.zoom);const ps=positions();specialBackdrop(ps);if(current?.type==='protection'&&$('effects').checked){ctx.fillStyle='rgba(2,9,18,'+(.55*ease(t/300)*(1-ease((t-2300)/600)))+')';fillViewport();}if(current?.type==='zoe-special'&&$('effects').checked){ctx.fillStyle='rgba(2,9,18,'+(.65*ease(t/300)*(1-ease((t-3700)/600)))+')';fillViewport()}
 for(const id of [0,1]){const p=ps[id],lift=p.lift||0;ctx.fillStyle='#00080655';ctx.beginPath();ctx.ellipse(p.x,p.groundY??p.y,49-lift*.25,8-lift*.04,0,0,7);ctx.fill();pose(id,p);txt(name(id),p.x,(p.groundY??p.y)+27,16)}effects(ps);projectile(ps);
 if($('effects').checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<18;i++){ctx.fillStyle='rgba(195,237,152,'+(.2+.3*Math.sin(clock*.001+i)**2)+')';ctx.beginPath();ctx.arc(50+(i*79)%1200+Math.sin(clock*.0004+i)*12,110+(i*43)%380,1.4,0,7);ctx.fill()}

@@ -5,6 +5,28 @@
 #battle-stage.jessie-active #cards {padding-top:0}
 #battle-stage.jessie-active .scene-command {min-height:46px;padding:5px 100px 5px 14px}
 #battle-stage.jessie-active .scene-command .primary {display:none}
+/* Keep the original widescreen composition at every aspect ratio. */
+#battle-stage.jessie-active .scene-world,
+.jessie-active .arena {
+  background:linear-gradient(#040817df,#040817f5),url('/assets/quick-duel-20261203/dark_knight_sanctum-background.jpg') center/cover;
+}
+#battle-stage.jessie-active .scene-world canvas {
+  box-sizing:border-box;
+  object-fit:contain;
+  padding:74px 0 46px;
+  border:0;
+}
+#battle-stage.jessie-active .scene-hud .fighter {padding:5px 10px}
+#battle-stage.jessie-active .fighter summary,
+#battle-stage.jessie-active .fighter details {display:none}
+#battle-stage.jessie-active .fighter .state {display:inline}
+#battle-stage.jessie-active .fighter .state::before {content:" · "}
+#battle-stage.jessie-active .fighter::before {content:attr(data-name);font-weight:700;font-size:12px}
+@media(max-height:450px) {
+  #battle-stage.jessie-active .scene-hud {top:3px}
+  #battle-stage.jessie-active .scene-world canvas {padding-top:46px}
+  #battle-stage.jessie-active .fighter::before {display:none}
+}
 .jessie-skip:not([hidden]) {
   display:block;position:absolute;z-index:9;right:9px;bottom:5px;
   font:600 13px system-ui;color:#ffe4ad;background:#06120fe6;
