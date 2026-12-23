@@ -1,4 +1,7 @@
 /* Beginner routes and reading aids for the bilingual guide. */
+function raidPracticeLink(L) {
+  return `<a class="raid-invite" href="${L('/','/es/')}raid-practice/"><span><strong>${L('Try a Boss Raid','Prueba una Boss Raid')}</strong>${L('Play as Jessie alongside Garrick and Zoe against Vareth, Eirwen or Mordane.','Juega con Jessie junto a Garrick y Zoe contra Vareth, Eirwen o Mordane.')}</span><b>${L('Practice without an account','Practicar sin cuenta')} →</b></a>`;
+}
 window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
   DTR['A scheduled last-one-standing event: up to 50 players split into zones, long synchronized rounds, a bracket that collapses each round, and kills that make you permanently stronger. Placement rewards, real builds. Full rules on the Battle Royale page.'] = 'Hasta 50 jugadores compiten por ser el último en pie. El mapa se reduce a cada ronda y eliminar rivales te fortalece durante la partida. Tu posición final determina los premios.';
   const url = (id, anchor = '') => L('/', '/es/') + id + '/' + anchor;
@@ -52,6 +55,7 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     quick.querySelector('.qd-heading div + div span').remove();
     quick.querySelector('.qd-jessie p').textContent = L('Use Special to see “Two problems. Two bullets.”', 'Usa Especial para ver «Dos problemas. Dos balas».');
     quick.querySelector('.qd-foot').remove();
+    quick.insertAdjacentHTML('beforeend',raidPracticeLink(L));
     const world = find('.ed-world');
     world.querySelector('figure').innerHTML = '<img loading="lazy" src="/assets/trailer-campfire.webp" alt="" width="920" height="518">';
     world.querySelector('.ed-world-copy').innerHTML = `<h2>${L('Explore Valestia','Explora Valestia')}</h2>
@@ -249,6 +253,7 @@ window.GuardiansReadingIndex = function (page, L) {
   }
   if (page.id === 'pg-raids') {
     moveFirst([page.querySelector('.raid-intro'),page.querySelector('.raid-directory'),page.querySelector('.raid-prep')]);
+    header.insertAdjacentHTML('afterend',raidPracticeLink(L));
   }
   if (page.id === 'pg-gear') {
     const equipment = page.querySelector('.ju-equipment');
