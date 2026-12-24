@@ -1,0 +1,247 @@
+/* Valestia — shared palette for both languages of the compendium. */
+:root,:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#0c1321; --bg-raised:#1a2435; --bg-sunken:#090f1c; --bg-rail:#101a2c;
+  --text:#f5eddd; --text-dim:#c2cbd8; --text-faint:#a2afc5;
+  --brass:#e2b878; --brass-soft:#d7b27818;
+  --verdigris:#9dbfd5; --verdigris-soft:#8caed019;
+  --rule:#e0bc7d34; --rule-strong:#e0bc7d66;
+  --ink-glow:#25395560; --ink-shadow:#02061355;
+  --heading:#f6e7c8; --panel-light:#b1caef0b;
+  --rail-gradient:linear-gradient(130deg,#152135,#0b111f);
+  --gilt:linear-gradient(170deg,#ffe8b6,#dfae64);
+}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f5f0e6; --bg-raised:#fffcf5; --bg-sunken:#eae4d8; --bg-rail:#ede8de;
+  --text:#172438; --text-dim:#415063; --text-faint:#525e6e;
+  --brass:#805012; --brass-soft:#9c691918;
+  --verdigris:#305778; --verdigris-soft:#365a880f;
+  --rule:#543c1736; --rule-strong:#65441b66;
+  --ink-glow:#c595421c; --ink-shadow:#34281514;
+  --heading:#283548; --panel-light:#ffffff80;
+  --rail-gradient:linear-gradient(130deg,#fdf9ed,#e9e2d6);
+}
+:root {
+  --panel:var(--bg-raised); --bg2:var(--bg-raised);
+  --muted:var(--text-dim); --gold:var(--brass);
+  --corner:linear-gradient(#f2d197,#f2d197);
+  --panel-depth:linear-gradient(145deg,var(--panel-light),transparent 70%),var(--bg-raised);
+}
+body,.app,.main { background-color:var(--bg); }
+::selection { background:#e6bd7f; color:#141a26; }
+.ed-header {
+  background:linear-gradient(130deg,#152135,#0b111f);
+  border-color:#d4ac6e60; box-shadow:0 3px 20px #02071333;
+  color-scheme:dark;
+}
+.rail { background:var(--rail-gradient); border-color:var(--rule-strong); }
+.rail .search__in,.rail .search__res { background:var(--bg-sunken); color:var(--text); }
+.rail .search__in:focus { border-color:var(--brass); }
+.rail .nav a.is-on,.rail #nav a.is-on {
+  background:linear-gradient(105deg,var(--brass-soft),transparent);
+  box-shadow:inset 2px 0 var(--brass); border-color:var(--brass); color:var(--brass);
+}
+.rail .nav a:hover,.rail #nav a:hover { background-color:var(--brass-soft); }
+.ed-header-portal,.nv-search,.hero-motion-toggle { border-color:#dfbd8170; }
+.ed-header-portal:hover,.nv-search:hover,.hero-motion-toggle:hover {
+  color:#ffefd1; background-color:#cb97451f; border-color:#f2cd88;
+}
+.hero-motion-toggle { background:#0d1627d4; }
+.ed-header a:focus-visible,#pg-home :is(a,button):focus-visible { outline:3px solid #ffdf9c; outline-offset:4px; }
+
+/* A single gold trim for framed illustrations. Leave controls and text unobstructed. */
+#pg-home .qd-hero::after,.page a.raid-invite::after,.nv-hero::after,
+.raid-directory a::after,#pg-home .ed-world figure::after {
+  content:""; position:absolute; inset:6px; z-index:3; pointer-events:none;
+  background:var(--corner) left top,var(--corner) left top,
+    var(--corner) right top,var(--corner) right top,
+    var(--corner) left bottom,var(--corner) left bottom,
+    var(--corner) right bottom,var(--corner) right bottom;
+  background-size:21px 1px,1px 21px; background-repeat:no-repeat; opacity:.86;
+}
+#pg-home .qd-hero strong,.page a.raid-invite b,.ed-button:not(.ed-button-ghost),
+.rail .langsw__b.on {
+  color:#241a11!important; border:1px solid #ffe2a8; border-radius:3px;
+  background:var(--gilt); text-shadow:0 1px #ffffff50;
+  box-shadow:0 4px 13px #05091255,inset 0 0 0 2px #93623180;
+}
+#pg-home .qd-hero:hover strong,.page a.raid-invite:hover b,.ed-button:not(.ed-button-ghost):hover {
+  background:linear-gradient(160deg,#fff2d0,#edbd72);
+  box-shadow:0 3px 18px #edb65944,inset 0 0 0 2px #93623170;
+}
+
+/* Home. Keep the world illustration and cloth renderer on their original layers. */
+.ed-home #pg-home {
+  background:linear-gradient(#0c1321 34%,#111c2c 54%,#080e1b);
+  color:#f5eddd; color-scheme:dark; --brass:#e2b878; --text-dim:#c2cbd8;
+  --text:#f5eddd; --text-faint:#a2afc5; --rule-strong:#e0bc7d66;
+  overflow:clip;
+}
+#pg-home .ed-hero { background:#0c1321; }
+#pg-home .ed-hero::after {
+  background:radial-gradient(ellipse 36% 78% at 49% 52%,#030a19df 0%,#060d1aab 51%,transparent 94%),
+    linear-gradient(0deg,#0c1321 0%,#0c132108 34%,#0b15200a 80%,#0a132430);
+}
+.ed-hero .ed-hero-copy { text-shadow:0 2px 14px #020717; }
+.ed-hero .ed-actions .ed-button-ghost { background:#0b1428c2; border-color:#e9c78f99; color:#fff0d2!important; }
+.ed-hero .ed-actions .ed-button-ghost:hover { background:#233451e6; border-color:#ffe4b7; }
+.film-link { border-color:#e9c88c; border-radius:5px; box-shadow:0 12px 36px #0007,0 0 0 3px #0b1322aa,0 0 0 4px #d7a45870; }
+.film-shot,.film-shot>span,.film-player { background-color:#0b1321; }
+.film-shot>span { background:#0b1321ad; }
+.film-player::backdrop { background:#020613ec; }
+#pg-home .qd-home { position:relative; isolation:isolate; }
+#pg-home .qd-home::before {
+  content:""; position:absolute; inset:0 calc(50% - 50vw) -110px;
+  z-index:-1; pointer-events:none;
+  background:linear-gradient(#070f1df0,#0d1522c9 28%,#091120ab 56%,#0b1322 95%),
+    url('/assets/editorial/valestia-dawn.webp') center/cover;
+  mask-image:linear-gradient(transparent,#000 72px,#000 84%,transparent);
+}
+#pg-home .qd-heading h2 { color:#ffefd2; text-shadow:0 3px 18px #0008; }
+#pg-home .qd-heading p { color:#d4dcea; }
+.qd-jessie { --scene:url('/assets/quick-duel-20261203/stormbay_docks-background.jpg'); --tone:15,29,58; }
+.qd-zoe { --scene:url('/assets/quick-duel-20261203/greywood-background.jpg'); --tone:9,39,42; }
+.qd-garrick { --scene:url('/assets/quick-duel-20261203/crimson_plain-background.jpg'); --tone:48,24,22; }
+#pg-home .qd-hero {
+  border:1px solid #e5c38a99; border-radius:5px;
+  box-shadow:0 15px 32px #0007,0 0 0 3px #080d18,0 0 0 4px #ddba7830;
+  background:rgb(var(--tone)) var(--scene) center/cover;
+}
+#pg-home .qd-hero>div {
+  background:linear-gradient(0deg,rgb(var(--tone)),rgba(var(--tone),.91) 16%,rgba(var(--tone),.37) 52%,transparent 68%),
+    linear-gradient(30deg,#070917ce 20%,transparent 62%);
+  text-shadow:0 2px 5px #000;
+}
+#pg-home .qd-hero>img { filter:drop-shadow(-5px 0 13px #0c101b99); }
+#pg-home .qd-hero h3 { color:#ffe5b9; }
+.page a.raid-invite {
+  background:linear-gradient(90deg,#250a0700,#1e1413ec 23%,#241522ce 55%,#230d0b55),
+    url('/assets/raids/vareth-arena.webp') center 45%/cover;
+  border:1px solid #c9855eaa; border-radius:5px; box-shadow:0 12px 25px var(--ink-shadow);
+}
+#pg-home .qd-hero:is(:hover,:focus-visible),.page a.raid-invite:is(:hover,:focus-visible) { border-color:#ffe1a4; }
+.ed-section.ed-world { border-top:1px solid #c6a4674a; background:linear-gradient(90deg,#111a2a,#161f31,#0e1728); }
+#pg-home .ed-world figure img { border-radius:5px; box-shadow:0 14px 26px #03061577; }
+#pg-home .ed-world h2,.ed-footer .ed-wordmark { color:#fff0d4; }
+#pg-home .world-routes a:hover,.ed-footer a:hover { color:#ffda99; text-decoration-color:#e2b878; }
+.ed-footer { border-top:1px solid #eac98938; background:radial-gradient(ellipse at top,#18263b,transparent 75%); }
+
+/* Guide pages. The accent follows the subject, while text uses a neutral surface. */
+.page:not(#pg-home) { background:radial-gradient(ellipse 90% 690px at 95% 0,var(--ink-glow),transparent 82%); }
+.page[data-tone="arcane"] { --wash:#1c1330; }
+.page[data-tone="ember"] { --wash:#241520; }
+.page[data-tone="crimson"] { --wash:#271322; }
+.page[data-tone="amber"] { --wash:#1c1b2a; }
+.page[data-tone="sage"] { --wash:#0a2029; }
+#pg-nyxhaven { --wash:#22122f; }
+#pg-hollowstar-crater { --wash:#131b34; }
+#pg-sunken-fang { --wash:#092633; }
+.nv-hero {
+  border-radius:5px; border:1px solid #c8a46a96; box-shadow:0 12px 30px var(--ink-shadow);
+  background:#101a2b;
+}
+.nv-hero::before {
+  background:linear-gradient(90deg,#090f1cf5,color-mix(in srgb,var(--wash,#0d1927) 88%,transparent) 39%,#09101d24),
+    linear-gradient(0deg,#090f1c90,transparent 72%);
+}
+.nv-hero .ph__d { color:#f0f0ee; text-shadow:0 1px 4px #0008; }
+.nv-hero .ph__e,.nv-hero-rule { color:#efce94; }
+.read-steps>li::before {
+  color:#fbd599; border:1px solid #d3ac73aa;
+  background:linear-gradient(145deg,#2d3a53,#0c1627);
+  box-shadow:0 0 0 3px var(--bg),0 0 0 4px #c4a47055;
+}
+.read-steps h2,.read-topic>summary,.page .s h2,.region-body h3 { color:var(--heading); }
+.page :is(.read-index,.read-next,.ju-progress-grid article,.fg-badge,.card,.nv-lesson,.ju-branch-note,.ju-latest),
+.page .fg-mastery,.fg-facts>div,.ru-brief>div {
+  background:var(--panel-depth); border-color:var(--rule); border-radius:6px;
+}
+.page :is(.read-index,.read-next,.nv-lesson,.fg-mastery) { box-shadow:0 8px 22px var(--ink-shadow); }
+.page :is(.read-index,.read-topic,.ju-lesson)>summary { cursor:pointer; }
+.page :is(.read-index,.read-topic,.ju-lesson)>summary:hover { color:var(--brass); }
+.page :is(.tw,.ju-paths,.nv-roster a,.nv-branch,.fg-species-card,.ru-crew article,.ru-brief) { border-radius:5px; }
+.page .tw thead { background:var(--brass-soft); }
+.page .tw tbody tr:hover { background:var(--verdigris-soft); }
+.page :is(.cg-intro,.cg-note,.callout:not(.callout--warn)) {
+  background:linear-gradient(100deg,var(--v-soft),transparent),var(--bg-raised);
+  border-left-color:var(--v-accent); border-radius:0 5px 5px 0;
+}
+.nv-roster a,.fg-species-card { background:radial-gradient(ellipse at top,var(--v-soft),transparent),var(--bg-sunken); }
+.page :is(.nv-roster a,.fg-species-card,.fg-badge):is(:hover,:focus-visible) {
+  border-color:var(--brass); box-shadow:0 0 16px var(--brass-soft);
+}
+.page .ju-journal-card>div { background:linear-gradient(0deg,#090f20 3%,#090f20ed 30%,transparent 80%); }
+.page .ju-journal-card,.it-tutorial,.it-frame,.nv-stage,.fg-landscape { background-color:#101a2b; border-radius:5px; }
+.it-tutorial { border-color:#cfac728a; box-shadow:0 8px 24px var(--ink-shadow); }
+.it-poster::before { background:linear-gradient(90deg,#0b1424f5,#0b1424d6 50%,#0b142424); }
+.nv-stage::before { background:linear-gradient(0deg,#0c1321ed,transparent 65%),linear-gradient(180deg,#091120cc,transparent 42%); }
+.nv-status span,.fg-landscape figcaption { background:#09111ddb; color:#f7f0dc; }
+
+/* Regional palettes are keyed to stable atlas IDs in English and Spanish. */
+#region-starter_ruins { --region:#d1af6a; }
+#region-stormbay_docks { --region:#69bceb; }
+#region-black_lotus_wood { --region:#be91e5; }
+#region-merchant_crossroads { --region:#d9925d; }
+#region-ravencraft { --region:#929cd9; }
+#region-mist_forest { --region:#57b69f; }
+#region-rocky_chill_pass { --region:#9bdcec; }
+#region-crimson_plain { --region:#e47465; }
+#region-bandit_caves { --region:#b88b73; }
+#region-dark_knight_sanctum { --region:#9985eb; }
+#region-greywood { --region:#bed592; }
+.page .region-dossier {
+  --edge:var(--region,var(--brass)); background:var(--bg-raised);
+  border-radius:5px; border-left:3px solid var(--edge);
+}
+.region-dossier>summary { background:linear-gradient(100deg,color-mix(in srgb,var(--edge) 14%,transparent),transparent 82%); }
+.region-dossier .region-signature,.region-dossier>summary::after { color:var(--edge); }
+:root[data-theme="light"] .region-dossier { --edge:color-mix(in srgb,var(--region,var(--brass)) 41%,#121923); }
+.page .region-dossier:is([open],:hover) { border-color:var(--edge); }
+.region-facts { background:var(--bg-sunken); }
+.atlas--grand .pin:not(.hunt):not(.on) .pin__d { background:#0c162ad9; }
+.atlas--grand,.atlas--grand #map { border-color:var(--rule-strong); }
+.atlas-toolbar :is(button,select),.fg-filters :is(input,select) { color:var(--text); background-color:var(--bg-raised); border-color:var(--rule-strong); }
+
+/* Boss portraits share a frame, with light from the actual encounter. */
+[href="#raid-centinel"],#raid-centinel { --light:#adbbde; --arena:url('/assets/raids/centinel-arena.webp'); }
+[href="#raid-vareth"],#raid-vareth { --light:#f6a56f; --arena:url('/assets/raids/vareth-arena.webp'); }
+[href="#raid-jade"],#raid-jade { --light:#74d3be; --arena:url('/assets/raids/jade-arena.webp'); }
+[href="#raid-mordane"],#raid-mordane { --light:#93cddd; --arena:url('/assets/updates-20261125/mordane-deck-1.webp'); }
+[href="#raid-severin"],#raid-severin { --light:#f6909d; --arena:url('/assets/updates-20261109/severin-arena-1.webp'); }
+.page .raid-directory a {
+  --rim:var(--light,#efd596);
+  background:linear-gradient(0deg,#080e1afc 0%,#091122f5 28%,#0a13224d 75%),
+    var(--arena,none) center/cover, #131f33;
+  border-color:color-mix(in srgb,var(--rim) 55%,#101927);
+  border-radius:5px; box-shadow:0 8px 20px var(--ink-shadow);
+}
+.page .raid-directory a::after { --corner:linear-gradient(var(--rim),var(--rim)); background-size:14px 1px,1px 14px; }
+.page .raid-directory a:is(:hover,:focus-visible) { border-color:var(--rim); }
+.raid-directory a small { color:var(--rim); }
+.raid-directory a em { color:#d7dfeb; }
+.raid-directory a span { text-shadow:0 2px 4px #030813; }
+.page .raid-boss { border-color:color-mix(in srgb,var(--light,#d6b475) 45%,var(--bg)); border-radius:6px; }
+.raid-boss .raid-scene::after { background:linear-gradient(0deg,#080f1ef7,transparent 55%); }
+.raid-boss .raid-scene { background-color:#0e1626; }
+.raid-copy h3 { color:var(--heading); }
+
+@media(max-width:900px) {
+  .nv-hero::before { background:linear-gradient(90deg,#0a1221ef,#0b112380),linear-gradient(0deg,#090f20a3,transparent); }
+}
+@media(max-width:700px) {
+  .it-poster::before { background:linear-gradient(0deg,#0a1221 15%,#0a1221c9 60%,#0a122155); }
+  #pg-home .qd-home::before { background-position:45% center; background-size:cover; }
+}
+@media(max-width:650px) {
+  #pg-home .ed-hero::after { background:linear-gradient(0deg,#0c1321 2%,#0c1321eb 12%,transparent 49%); }
+  .page a.raid-invite {
+    background:linear-gradient(90deg,#170f18f7 0%,#180e1ad9 54%,#30130f85),
+      url('/assets/raids/vareth-arena.webp') center/cover;
+  }
+  .page a.raid-invite::before { opacity:.74; }
+  #pg-home .qd-hero>div { background:linear-gradient(0deg,rgb(var(--tone)),rgba(var(--tone),.9) 22%,rgba(var(--tone),.42) 54%,transparent 76%); }
+}
+@media(max-width:380px) {
+  .page .raid-directory a { background:linear-gradient(90deg,#0c142087,#0b1221ef 42%),var(--arena,none) center/cover,#101c2b; }
+}

@@ -3,8 +3,8 @@
   "short_name": "The Guardians",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#091813",
-  "theme_color": "#091813",
+  "background_color": "#0c1321",
+  "theme_color": "#0c1321",
   "lang": "en",
   "description": "Explore Valestia: a fantasy RPG with tactical battles, character mastery and a connected Discord and web adventure.",
   "icons": [

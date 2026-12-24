@@ -90,7 +90,7 @@ def render(es):
 <link rel="canonical" href="https://guardiansrpg.com{path}ascension/">
 <link rel="alternate" hreflang="en" href="https://guardiansrpg.com/ascension/"><link rel="alternate" hreflang="es" href="https://guardiansrpg.com/es/ascension/"><link rel="alternate" hreflang="x-default" href="https://guardiansrpg.com/ascension/">
 <meta property="og:title" content="{name} · The Guardians"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:image" content="https://guardiansrpg.com/assets/ascension/liora-v2.webp">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/ascension/guide.css">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/ascension/guide.css"><link rel="stylesheet" href="/encounters.css?v=20261224">
 <script id="asc-rules" type="application/json">{json.dumps(rules)}</script><script src="/ascension/guide.js" defer></script></head>
 <body><a class="skip" href="#main">{t("Skip to content","Saltar al contenido")}</a>
 <header><div class="wrap top"><a class="brand" href="{path}"><img src="/assets/guardians-emblem.png" width="42" height="42" alt="">The Guardians</a>

@@ -63,7 +63,7 @@ const escape=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt
    sitemap=sitemap.replace(/<lastmod>[^<]*<\/lastmod>/g,'<lastmod>2026-11-10</lastmod>');fs.writeFileSync(sitemapFile,sitemap);
   const manifestPath=path.join(root,'site.webmanifest'),manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
   manifest.description='Explore Valestia: a fantasy RPG with tactical battles, character mastery and a connected Discord and web adventure.';
-  manifest.background_color=manifest.theme_color='#091813';fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
+  manifest.background_color=manifest.theme_color='#0c1321';fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');
   console.log(JSON.stringify({pages:pages.length,newRoutes:['mastery','raids','player-portal','combat-guide'],languages:['en','es']}));
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

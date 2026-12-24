@@ -1,0 +1,126 @@
+/* Shared finish for the standalone game screens. Canvas, hit areas,
+   status colors, controls and combat dimensions remain game-owned. */
+html:root {
+  --bg:#0c1321; --surface:#182335; --panel:#111c2d;
+  --line:#d6b77755; --border:#d6b77755; --text:#f5eddd; --ink:#f5eddd;
+  --gold:#edc788; --muted:#becadd; --body:#d9dfeb;
+  --gilt:linear-gradient(165deg,#ffebbe,#dda95d);
+  --panel-fill:linear-gradient(140deg,#1b293e,#101929);
+  --corner:linear-gradient(#f7d190,#f7d190);
+  background-color:var(--bg);
+}
+body {
+  background:radial-gradient(ellipse 90% 800px at 55% 0,#24375590,transparent 80%),#0b1220;
+  color:#f5eddd; min-height:100svh;
+}
+body>header,body>.topbar,main>nav { border-color:var(--line); }
+body>header { background:linear-gradient(120deg,#141f34,#0b1220); }
+h1,h2,.eyebrow { color:#fae7c4; }
+:is(button,a,input,select,summary):focus-visible { outline:2px solid #ffe3a0; outline-offset:3px; }
+body:has(#choose:not([hidden])),body:has(#select-screen:not([hidden])),body:has(#team-selector:not([hidden])) {
+  background:linear-gradient(180deg,#080f1bed,#0d1829d9 45%,#080f1bf7),url('/assets/editorial/valestia-dawn.webp') center/cover,#0b1220;
+}
+body:has(#choose) { --panel:#101b2e; }
+#choose h1,#select-screen h1,#team-selector h1 { color:#fff0d5; text-shadow:0 4px 18px #0007; }
+#choose .vareth { --tone:#361b18; --rim:#f5b376; }
+#choose .eirwen { --tone:#122844; --rim:#a2ddff; }
+#choose .mordane { --tone:#10282e; --rim:#8cd2cd; }
+#choose .card,.hero-choice,.team-option,.avatar {
+  position:relative; isolation:isolate; border-radius:5px;
+  border:1px solid color-mix(in srgb,var(--rim,#e6c184) 65%,transparent);
+  background:linear-gradient(var(--tone,#1a273d) 54%,#0a1220);
+  box-shadow:0 14px 30px #04081380,0 0 0 3px #0a1220,0 0 0 4px #dfbf7330;
+}
+#choose .card::before,.hero-choice::after,.team-option::after,.avatar::after {
+  content:""; position:absolute; z-index:2; pointer-events:none; inset:6px; border:0;
+  background:var(--corner) left top,var(--corner) left top,
+    var(--corner) right top,var(--corner) right top,
+    var(--corner) left bottom,var(--corner) left bottom,
+    var(--corner) right bottom,var(--corner) right bottom;
+  background-repeat:no-repeat; background-size:18px 1px,1px 18px;
+  border-radius:0; opacity:.86;
+}
+#choose .card:hover,.hero-choice:hover,.team-option:not(:disabled):hover,.avatar:hover {
+  border-color:#ffe6b2; box-shadow:0 8px 26px #03081299,0 0 17px #fad89128;
+}
+#choose .copy small,#choose .copy b { color:var(--rim); }
+#choose .copy strong { color:#fff0d5; }
+#choose .art::after { background:linear-gradient(transparent 55%,var(--tone)); }
+@media(max-width:760px) {
+  #choose .art::after { background:linear-gradient(90deg,var(--tone) 12%,color-mix(in srgb,var(--tone) 94%,transparent) 36%,color-mix(in srgb,var(--tone) 55%,transparent) 55%,transparent 85%); }
+}
+.hero-choice:has(img[alt="Jessie"]),.team-option:has(img[src*="jessie-cutin"]) {
+  --backdrop:url('/assets/quick-duel-20261203/stormbay_docks-background.jpg'); --tone:#12213b;
+}
+.hero-choice:has(img[alt="Zoe"]),.team-option:has(img[src*="zoe-v1/cutin"]) {
+  --backdrop:url('/assets/quick-duel-20261203/greywood-background.jpg'); --tone:#10272b;
+}
+.hero-choice:has(img[alt="Garrick"]),.team-option:has(img[src*="garrick-cutin"]) {
+  --backdrop:url('/assets/quick-duel-20261203/crimson_plain-background.jpg'); --tone:#2d1920;
+}
+.hero-choice,.team-options .team-option {
+  background:linear-gradient(0deg,#0b1220 0%,var(--tone,#17233b) 36%,#0c122038 100%),
+    var(--backdrop,none) center top/cover,#0b1626;
+  color:#faf0da;
+}
+.hero-choice .stats,.team-option small { color:#c0dcf4; }
+.team-option[aria-pressed=true] { border-color:#ffdb90; box-shadow:inset 0 0 0 2px #daae62,0 0 14px #f9be5644; }
+.mode-choice,.guide,.result-panel,.feedback-panel,.panel,.setup,.chronicle,
+#battle .left,#battle aside,#tutorial #battle,.battle-shell,.calculator {
+  border-color:var(--line); border-radius:6px; background:var(--panel-fill);
+  box-shadow:0 12px 28px #03081766;
+}
+.action-guide article,.intent,.fighter,.training-setup select,.popover,
+#battle .fighter-stats dl>div,#battle #party>div,.orientation,.battle-footer {
+  background-color:#17253a; border-color:var(--line);
+}
+#battle #party>div:first-child { background:linear-gradient(120deg,#43332a,#2d2530); }
+#battle #coach { background:linear-gradient(125deg,#173549,#162539); border-color:#80d0ec55; }
+#battle #hint { background:#091729; }
+#battle #coach small { color:#a7d9f3; }
+#battle #mix,dialog { background-color:#101b2e; }
+#tutorial .orientation-card,#tutorial .orientation-card::before { background:#1d3048; }
+#battle-stage,.battle-panel .arena,#tutorial .stage,#stage { background-color:#0a101f; }
+.scene-hud .fighter,.scene-hud #round-label,.scene-hud .intent,.target-hotspot span,
+.hud article,.round span,.battle-panel .card,.battle-toolbar,#pause,#result,#outcome {
+  background-color:#0b1426e8; border-color:var(--line);
+}
+.scene-command,.battle-dock,.combat-ui { background:linear-gradient(105deg,#0c1526f5,#19273af5); border-color:var(--line); }
+.commands { background:linear-gradient(transparent,#0c1526ed 30%); }
+.battle-panel::before { background:#050b17b5; }
+.battle-panel .cards { background:linear-gradient(#0b1425e8,#0b1425aa); }
+.battle-panel .card[aria-pressed=true] { background-color:#53402d; border-color:var(--gold); }
+.feedback-panel textarea,.feedback-panel input:not([type=checkbox]),.palette-field select {
+  background-color:#0b1321; color:var(--text); border-color:var(--line);
+}
+#tutorial button,#tutorial select,.battle-panel button,.battle-panel select,
+#actions button,#battle-stage .action-picker button,.stage-controls button,
+#battle .row button,#battle select,body:has(#choose) button:not(.card,.primary,[aria-pressed=true]),.panel button:not(.primary),.setup select {
+  background-color:#1a2a40; color:#f7edd9; border-color:var(--line);
+}
+#tutorial .actions button[aria-pressed=true],#tutorial .auxiliary button[aria-pressed=true],
+#battle-stage .action-picker button.selected-action,#actions button[aria-pressed=true],
+.plans button[aria-pressed=true] { background:#493a28; color:#ffe4a6; border-color:#f3c479; }
+#battle button.primary,#battle .row button[aria-pressed=true],.battle-panel .primary,
+#tutorial .decision button,#tutorial #next-lesson,#tutorial #orientation-next,
+#confirm,#replay,.primary,.battle-dock .primary {
+  color:#231b13; border-color:#ffdd99; background:var(--gilt);
+  box-shadow:0 3px 12px #05091255,inset 0 0 0 2px #93623170;
+}
+button:not(:disabled):hover,select:hover { border-color:#efce93; }
+.phase,#loading,.panel select,.setup input,.avatar-choice { background-color:#0e1b2c; }
+body:has(#planner) :is(input,select) { background-color:#0c1421; }
+body:has(#planner) .hero { background-color:#111b2a; }
+body:has(#planner) .calculator fieldset { border-color:var(--line); }
+#confirm-action,.panel button.primary,.battle-toolbar button.primary,#tutorial #confirm { color:#231b13; background:var(--gilt); }
+body:has(#choose) #hint { color:#ffdb9e; background:#091729; }
+body:has(#choose) button[aria-pressed=true] { color:#231b13; }
+.team-option img,.hero-choice img { mask-image:linear-gradient(#000 87%,transparent); }
+.team-option small { line-height:1.35; }
+@media(max-width:450px) {
+  .team-options .team-option::after { inset:4px; background-size:10px 1px,1px 10px; }
+  .team-option small { padding-bottom:3px; }
+}
+@media(hover:hover) {
+  .team-options .team-option:not(:disabled):hover,.hero-choice:hover { border-color:#ffdd8f; }
+}
