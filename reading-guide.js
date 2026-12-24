@@ -45,7 +45,7 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     hero.querySelector('small').remove();
     hero.querySelector('h1').insertAdjacentHTML('afterend', `<a class="film-link" id="trailer" href="/assets/guardians-trailer.mp4?v=ia20261224" aria-haspopup="dialog">
       <span class="film-shot"><img src="/assets/trailer-bridge.webp" width="1000" height="562" alt=""><span aria-hidden="true"></span></span>
-      <span class="film-title">${L('Watch the extended trailer','Ver tráiler extendido')}</span><time datetime="PT1M39S">1:39</time>
+      <span class="film-title">Cinematic Trailer</span><time datetime="PT1M39S">1:39</time>
     </a>`);
     hero.querySelector('.ed-hero-bottom').remove();
     const quick = find('.qd-home');
@@ -77,7 +77,7 @@ window.GuardiansReadingGuide = function ({L, PAGES, TR_HEAD, NAV, DTR}) {
     const source = matchMedia('(max-width: 940px), (max-height: 470px)').matches || navigator.connection?.saveData
       ? '/assets/guardians-trailer-720.mp4?v=ia20261224' : trigger.href;
     dialog.innerHTML = `<div class="film-bar">
-      <h2 id="film-heading">The Guardians <span>· ${L('Extended trailer','Tráiler extendido')}</span></h2>
+      <h2 id="film-heading">The Guardians <span>· Cinematic Trailer</span></h2>
       <button type="button" autofocus aria-label="${L('Close trailer','Cerrar tráiler')}">×</button>
       </div>
       <video controls playsinline preload="none" poster="/assets/trailer-bridge.webp" aria-labelledby="film-heading">
